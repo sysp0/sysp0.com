@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_URL, localePath, pairedAlternates, type Locale, type PairedPath } from "./i18n";
-import { getSite } from "./site";
+import { getSite, getSkills } from "./site";
 
 const icons: Metadata["icons"] = { icon: "/favicon.svg" };
 
@@ -28,7 +28,7 @@ export function rootMetadata(locale: Locale): Metadata {
 
 export const rootViewport: Viewport = { themeColor: "#191970" };
 
-const DESCRIPTION_KEY = { "/me": "me", "/sys/me": "sysMe", "/lab": "lab" } as const;
+const DESCRIPTION_KEY = { "/me": "me", "/sys/me": "sysMe", "/lab": "lab", "/skills": "skills" } as const;
 
 /** Title, description, canonical and hreflang links for a page that exists in both languages. */
 export function pairedMetadata(locale: Locale, path: PairedPath): Metadata {
@@ -38,5 +38,21 @@ export function pairedMetadata(locale: Locale, path: PairedPath): Metadata {
     title: `${path} · SYSP0`,
     description: path === "/log" ? getSite(locale).log.intro : getSite(locale).meta[DESCRIPTION_KEY[path]],
     alternates,
+  };
+}
+
+/** The plugin's page is shared as a link of its own, so it carries its own title and picture. */
+export function skillsMetadata(locale: Locale): Metadata {
+  const title = getSkills(locale).metaTitle;
+  const paired = pairedMetadata(locale, "/skills");
+  const description = getSite(locale).meta.skills;
+  return {
+    ...paired,
+    title,
+    openGraph: {
+      title, description, url: `${SITE_URL}${localePath(locale, "/skills")}`, siteName: "SYSP0", type: "website",
+      locale: locale === "fa" ? "fa_IR" : "en_US",
+      images: [{ url: "/skills-og.png", width: 1200, height: 630, alt: title }],
+    },
   };
 }

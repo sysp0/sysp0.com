@@ -163,7 +163,7 @@ pre .inline-code { background: none; padding: 0; color: inherit; font-size: inhe
   .stack-period { position: absolute; top: 100%; inset-inline-start: calc(var(--line) + 10px); display: block; margin-top: -12px; color: var(--color-muted); font-size: 13px; line-height: 1.5; }
 }
 
-/* ---- Home: the map. Four pages, four materials. ---- */
+/* ---- Home: the map. Every page has a material of its own. ---- */
 .map-grid { display: grid; gap: 16px; }
 .map-card { position: relative; display: flex; min-width: 0; flex-direction: column; overflow: hidden; border-radius: 28px; padding: 26px 22px; background: white; box-shadow: inset 0 0 0 1px var(--color-line); isolation: isolate; }
 .map-head h3 { margin-top: 18px; color: var(--color-carbon); font-size: 1.125rem; font-weight: 700; }
@@ -192,6 +192,8 @@ html[lang="fa"] .map-head p { line-height: 1.95; }
 .map-change { grid-column: 2; color: var(--color-on-carbon-soft); font-size: 15px; line-height: 1.6; transition: color 180ms ease; }
 html[lang="fa"] .map-change { line-height: 1.85; }
 
+.map-skills { background: var(--color-chip); box-shadow: none; }
+.map-skills svg { width: 100%; max-width: 330px; margin: 18px auto -14px; }
 .map-card > ul { display: grid; flex: 1; padding-top: 22px; }
 .entry-row { display: flex; height: 100%; align-items: center; gap: 16px; padding-block: 13px; border-top: 1px solid var(--color-line); }
 .entry-glyph { width: 60px; flex-shrink: 0; }
@@ -209,6 +211,9 @@ html[lang="fa"] .map-change { line-height: 1.85; }
   .map-sys { grid-column: span 8; }
   .map-lab { grid-column: span 7; }
   .map-log { grid-column: span 5; }
+  .map-skills { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; padding-block: 18px; }
+  .map-skills .map-head p { max-width: 38ch; font-size: 1.25rem; }
+  .map-skills svg { width: 330px; margin: 0 40px; }
   .map-link code { font-size: 2.25rem; }
   .entry-row { gap: 24px; }
   .entry-glyph { width: 92px; }
@@ -245,6 +250,41 @@ html[lang="fa"] .map-change { line-height: 1.85; }
 .portrait { position: relative; overflow: hidden; width: 100%; max-width: 420px; aspect-ratio: 4 / 5; justify-self: center; border-radius: 36px; background: var(--color-badge); isolation: isolate; }
 .portrait::before { content: ""; position: absolute; z-index: -1; inset-inline-end: 0; top: 22%; width: 46%; height: 42%; border-start-start-radius: 48px; border-end-start-radius: 48px; background: var(--color-orange); }
 .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+
+/* ---- /skills ---- */
+.note-board { width: 100%; max-width: 420px; justify-self: center; overflow: visible; }
+.command-block { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-radius: 16px; background: var(--color-carbon); padding: 16px 12px 16px 20px; color: white; direction: ltr; }
+.command-block pre { min-width: 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.command-block code { display: block; padding-inline-start: 2ch; text-indent: -2ch; }
+.command-block button { min-height: 44px; flex-shrink: 0; margin-block: -6px; padding-inline: 12px; color: white; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-orange); text-decoration-thickness: 2px; text-underline-offset: 0.36em; cursor: pointer; }
+.talk-row { display: grid; gap: 8px 48px; border-top: 1px solid var(--color-line); padding-block: 26px; }
+.talk-row dt { color: var(--color-carbon); font-family: var(--font-display); font-size: clamp(1.375rem, 2.3vw, 1.875rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.talk-row dd { max-width: 56ch; color: var(--color-muted); font-size: 1.0625rem; line-height: 1.7; }
+html[lang="fa"] .talk-row dt { line-height: 1.6; }
+html[lang="fa"] .talk-row dd { line-height: 1.95; }
+.demo { display: grid; gap: 44px; margin-top: 96px; }
+.demo-story { display: grid; }
+.demo-note, .demo-board { border-radius: 20px; padding: 26px 28px; }
+.demo-note { width: 88%; background: white; box-shadow: inset 0 0 0 1px var(--color-line); padding-bottom: 60px; rotate: -1.6deg; }
+[dir="rtl"] .demo-note { rotate: 1.6deg; }
+.demo-note time { color: var(--color-muted); font-size: 14px; }
+.demo-note p { margin-top: 8px; color: var(--color-muted); font-size: 1.1875rem; line-height: 1.6; text-decoration: line-through; text-decoration-thickness: 1px; }
+.demo-note .demo-mark { color: var(--color-orange-ink); font-size: 15px; text-decoration: none; }
+.demo-board { position: relative; width: 92%; margin-top: -34px; justify-self: end; background: var(--color-orange); color: var(--color-ink); box-shadow: 0 26px 44px -26px rgb(25 25 112 / 60%); }
+.demo-board h3 { font-size: 15px; font-weight: 700; }
+.demo-board p { margin-top: 8px; font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.demo-board .demo-source { margin-top: 14px; font-size: 15px; font-weight: 500; }
+html[lang="fa"] :is(.demo-note, .demo-board) p { line-height: 1.8; }
+.start-steps { display: grid; gap: 34px; margin-top: 36px; counter-reset: step; }
+.start-steps li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px 0; counter-increment: step; }
+.start-steps li::before { content: counter(step); color: var(--color-orange-ink); font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; line-height: 1; }
+html[lang="fa"] .start-steps li::before { content: counter(step, persian); }
+.start-steps p { padding-top: 5px; color: var(--color-ink); font-size: 1.1875rem; line-height: 1.6; }
+.start-steps .command-block { grid-column: 2; max-width: 620px; }
+@media (min-width: 900px) {
+  .talk-row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); align-items: baseline; padding-block: 32px; }
+  .demo { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); align-items: center; gap: 72px; margin-top: 144px; border-radius: 36px; background: var(--color-chip); padding: 72px 64px; }
+}
 
 /* ---- /sys/me ---- */
 .journey-map { margin-top: 40px; border-radius: 28px; background: var(--color-carbon); color: white; }

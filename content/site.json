@@ -56,6 +56,12 @@
       "label": "/log",
       "description": "Notes & observations: the journey, recorded.",
       "title": "Blog"
+    },
+    {
+      "path": "/skills",
+      "label": "/skills",
+      "description": "The second brain I built for myself. It knows what holds today, and it is open for you too.",
+      "title": "Ganjnameh"
     }
   ],
   "home": {
@@ -238,6 +244,7 @@
     "description": "Reza's engineering system: backend, infrastructure, data & AI. Start at P0. Build the system.",
     "me": "Human identity: who Reza is outside the terminal.",
     "sysMe": "Engineering identity: network, backend, DevOps, data and AI, and what each layer changed.",
-    "lab": "Experiments that aren't part of the system yet. Some will be, some will stay weird."
+    "lab": "Experiments that aren't part of the system yet. Some will be, some will stay weird.",
+    "skills": "Ganjnameh is a second brain in plain files on your own machine. It knows what holds today and builds the helpers you ask for. For Claude Code and Hermes."
   }
 }

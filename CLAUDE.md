@@ -10,8 +10,8 @@ Next.js 16 App Router + TypeScript, static export (`output: 'export'`), Tailwind
 - `npm run dev` / `npm run build` / `npm run lint` / `npx playwright test`
 
 ## Rules
-- Routes are concepts, not folders: `/`, `/me`, `/sys/me`, `/lab`, `/lab/[slug]`, `/log`, `/log/[slug]`. Never add `/about`, `/blog`, `/projects`.
-- Nav items show a title and its path (`/me /sys/me /lab /log`).
+- Routes are concepts, not folders: `/`, `/me`, `/sys/me`, `/lab`, `/lab/[slug]`, `/log`, `/log/[slug]`, `/skills` (Ganjnameh, the second-brain plugin; its text is in `content/skills.json` and `content/fa/skills.json`). Never add `/about`, `/blog`, `/projects`.
+- Nav items show a title and its path (`/me /sys/me /lab /log /skills`).
 - Two actions only (`CdLink`): a flat orange block with a few words, and a plain link with an orange underline. No icon, no arrow in a box, no shadow under a button: the owner called that look machine-made. On English pages the command (`cd /sys/me`) shows on hover.
 - Every page shows its path at the top via `<PathBar>` (e.g. `sysp0.com/sys/me`).
 - On `/sys/me`, "what changed" is the largest text in each layer; stack and company are secondary.

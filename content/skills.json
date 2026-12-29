@@ -1,0 +1,75 @@
+{
+  "metaTitle": "Ganjnameh: a second brain that knows what holds today",
+  "title": "A brain that knows what holds |today|.",
+  "lead": [
+    "Ganjnameh is a second brain in plain files on your own machine. You say one sentence and it finds its place. You ask one question and the answer starts with what is true now.",
+    "It works in Claude Code, and Hermes brings it to Telegram. It speaks Persian first."
+  ],
+  "install": {
+    "commands": ["claude plugin marketplace add sysp0/ganjnameh", "claude plugin install ganjnameh@ganjnameh"],
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "links": [
+    { "label": "Source on GitHub", "href": "https://github.com/sysp0/ganjnameh" },
+    { "label": "Look around in an example brain", "href": "https://github.com/sysp0/ganjnameh-example" }
+  ],
+  "talk": {
+    "title": "You only talk to it.",
+    "rows": [
+      { "say": "“Set up my brain.”", "happens": "A few short questions, and an empty folder becomes your second brain. If you want, it joins your Telegram." },
+      { "say": "“What did we decide on the price?”", "happens": "First the line that holds today, with its date and source. Then the notes behind it." },
+      { "say": "“I want a pricing expert.”", "happens": "It writes one from your own words and notes: what to read first, what to check, where to stop. You can ask it right away." },
+      { "say": "“What is on my list?”", "happens": "Things to do, apart from ideas. When one is done, its result updates what the brain knows." },
+      { "say": "Every Sunday it asks you.", "happens": "In your chat: “Does this still hold?” “Where did that end?” Seven questions at most, and the brain is true again." }
+    ]
+  },
+  "demo": {
+    "title": "Yesterday’s note is yesterday’s newspaper.",
+    "body": "It is not wrong, it is just from yesterday. So notes are never rewritten, and every topic has one board that says what holds now. Here is a made-up potter who learned to count her own hours.",
+    "note": { "date": "2026-11-05", "when": "Note, 5 November", "text": "Every bowl costs 450 thousand toman.", "mark": "Replaced on 20 November. It stays, and says so." },
+    "board": { "title": "What holds today", "text": "A bowl costs me 695 and sells for 900 thousand toman. Never below the floor.", "source": "From “The new price”, 20 November" }
+  },
+  "inside": {
+    "title": "What is inside",
+    "groups": [
+      { "name": "setup", "title": "Set up", "skills": [
+        { "name": "setup-brain", "about": "Start here. Turns a folder into your second brain and brings it into your chat." },
+        { "name": "new-expert", "about": "Builds the expert or the skill you ask for, and connects it to every tool." }
+      ] },
+      { "name": "keep", "title": "Keep", "skills": [
+        { "name": "brain-capture", "about": "Files a text, a link, a file or a voice message where it belongs." },
+        { "name": "task-keeper", "about": "Things to do, apart from ideas and things to remember." },
+        { "name": "fact-keeper", "about": "What is true about you, with a source and an expiry date." },
+        { "name": "goal-keeper", "about": "Your goals, and which work is closest to them." },
+        { "name": "librarian", "about": "The weekly review that keeps the brain true." }
+      ] },
+      { "name": "learn", "title": "Learn", "skills": [
+        { "name": "experts", "about": "A business and a senior expert who read your notes before they answer." },
+        { "name": "product-scenario-explainer", "about": "One idea from zero, with a story and a question to try." },
+        { "name": "mentor-log", "about": "What you learned from somebody, and what to ask them next." },
+        { "name": "decision-card", "about": "One design question a day, answered in your own words." },
+        { "name": "product-research-log", "about": "One question, its evidence and the whole trail." }
+      ] },
+      { "name": "share", "title": "Share", "skills": [
+        { "name": "linkedin-post", "about": "From an idea to a post that has sources." },
+        { "name": "linkedin-review", "about": "From comments and numbers to the lesson for the next one." }
+      ] }
+    ]
+  },
+  "privacy": {
+    "title": "Where your notes live",
+    "body": [
+      "On your own machine, in Markdown files that also open in Obsidian. There is no server and no account.",
+      "One honest line: what an AI reads goes to the company behind that AI, like anything you type to it. With a local model nothing leaves."
+    ]
+  },
+  "start": {
+    "title": "Start in three steps",
+    "steps": [
+      "Install the plugin. You need Python 3.11 or newer.",
+      "Open an empty folder and say “set up my brain”.",
+      "Tell it one thing you want to remember."
+    ]
+  }
+}

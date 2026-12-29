@@ -5,7 +5,7 @@ import { localePath, pairedAlternates } from "../src/lib/i18n.ts";
 
 assert.equal(localePath("en", "/"), "/");
 assert.equal(localePath("fa", "/"), "/fa");
-for (const path of ["/me", "/sys/me", "/lab", "/log"]) {
+for (const path of ["/me", "/sys/me", "/lab", "/log", "/skills"]) {
   assert.equal(localePath("fa", path), `/fa${path}`);
   assert.equal(localePath("en", path), path);
   assert.equal(pairedAlternates("en", path).languages["x-default"], `https://sysp0.com${path}`);
@@ -23,10 +23,10 @@ for (const [file, locale, canonical, other] of [
   assert.ok(html.includes("symbol-live") && /<animateMotion\b/i.test(html), `${file}: animated logo should be present`);
   assert.ok(html.includes("cd-link-primary"), `${file}: primary action should be present`);
   const pathLinks = [...html.matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)]
-    .filter(([, , body]) => /<code\b[^>]*>(\/sys\/me|\/me|\/lab|\/log)<\/code>/.test(body));
-  assert.equal(pathLinks.length, 4, `${file}: destination cards should retain code-styled paths`);
+    .filter(([, , body]) => /<code\b[^>]*>(\/sys\/me|\/me|\/lab|\/log|\/skills)<\/code>/.test(body));
+  assert.equal(pathLinks.length, 5, `${file}: destination cards should retain code-styled paths`);
   for (const [, attributes, body] of pathLinks) {
-    const path = body.match(/<code\b[^>]*>(\/sys\/me|\/me|\/lab|\/log)<\/code>/)[1];
+    const path = body.match(/<code\b[^>]*>(\/sys\/me|\/me|\/lab|\/log|\/skills)<\/code>/)[1];
     const href = localePath(locale, path);
     assert.ok(attributes.includes(`href="${href}"`), `${file}: ${path} should link to ${href}`);
   }
@@ -47,6 +47,11 @@ for (const file of ["fa/me.html", "fa/lab.html"]) {
 for (const file of ["en.html", "me.html"]) {
   const html = readFileSync(new URL(`../out/${file}`, import.meta.url), "utf8");
   assert.ok(!html.includes("cd /sys/me →"), `${file}: command label should not duplicate the arrow icon`);
+}
+for (const prefix of ["", "fa/"]) {
+  const html = readFileSync(new URL(`../out/${prefix}skills.html`, import.meta.url), "utf8");
+  assert.ok(html.includes("claude plugin marketplace add sysp0/ganjnameh"), `${prefix}skills: the install command renders without JavaScript`);
+  assert.ok(html.includes('content="https://sysp0.com/skills-og.png"'), `${prefix}skills: a shared link shows the plugin's own picture`);
 }
 const sitemap = readFileSync(new URL("../out/sitemap.xml", import.meta.url), "utf8");
 for (const [prefix, contentPath] of [["fa/", "fa/"], ["", ""]]) {
@@ -73,6 +78,7 @@ for (const [prefix, contentPath] of [["fa/", "fa/"], ["", ""]]) {
 }
 assert.ok(sitemap.includes("<loc>https://sysp0.com/</loc>"));
 assert.ok(sitemap.includes("<loc>https://sysp0.com/fa</loc>"));
+assert.ok(sitemap.includes("<loc>https://sysp0.com/fa/skills</loc>"));
 console.log("Locale routes, HTML language, alternates, home links and sitemap passed.");
 
 // These pages must come from Docusaurus, with working Markdown and cross-app links.

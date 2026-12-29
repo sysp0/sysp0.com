@@ -1,6 +1,8 @@
 import { z } from "zod";
 import siteEn from "../../content/site.json";
 import siteFa from "../../content/fa/site.json";
+import skillsEn from "../../content/skills.json";
+import skillsFa from "../../content/fa/skills.json";
 import sysMeEn from "../../content/sys-me.json";
 import sysMeFa from "../../content/fa/sys-me.json";
 import type { Locale } from "./i18n";
@@ -67,6 +69,7 @@ const SiteSchema = z.object({
     me: z.string(),
     sysMe: z.string(),
     lab: z.string(),
+    skills: z.string(),
   }),
 });
 
@@ -100,6 +103,27 @@ const SysMeSchema = z.object({
   ghost: z.object({ tag: z.string(), name: z.string(), text: z.string() }),
 });
 
+// The page of the plugin. The part of the title between two bars stands on the orange block.
+const SkillsSchema = z.object({
+  metaTitle: z.string(),
+  title: z.string().regex(/^[^|]*\|[^|]+\|[^|]*$/, "mark one part with |bars|"),
+  lead: z.array(z.string()),
+  install: z.object({ commands: z.array(z.string()), copy: z.string(), copied: z.string() }),
+  links: z.array(z.object({ label: z.string(), href: z.string().url() })),
+  talk: z.object({ title: z.string(), rows: z.array(z.object({ say: z.string(), happens: z.string() })) }),
+  demo: z.object({
+    title: z.string(), body: z.string(),
+    note: z.object({ date: z.string(), when: z.string(), text: z.string(), mark: z.string() }),
+    board: z.object({ title: z.string(), text: z.string(), source: z.string() }),
+  }),
+  inside: z.object({
+    title: z.string(),
+    groups: z.array(z.object({ name: z.string(), title: z.string(), skills: z.array(z.object({ name: z.string(), about: z.string() })) })),
+  }),
+  privacy: z.object({ title: z.string(), body: z.array(z.string()) }),
+  start: z.object({ title: z.string(), steps: z.array(z.string()) }),
+});
+
 export type Site = z.infer<typeof SiteSchema>;
 export type SysMe = z.infer<typeof SysMeSchema>;
 export type Layer = z.infer<typeof Layer>;
@@ -108,7 +132,10 @@ export type Architecture = z.infer<typeof Architecture>;
 const sites = { en: SiteSchema.parse(siteEn), fa: SiteSchema.parse(siteFa) };
 const sysMes = { en: SysMeSchema.parse(sysMeEn), fa: SysMeSchema.parse(sysMeFa) };
 
+const skills = { en: SkillsSchema.parse(skillsEn), fa: SkillsSchema.parse(skillsFa) };
+
 export const getSite = (locale: Locale): Site => sites[locale];
+export const getSkills = (locale: Locale) => skills[locale];
 export const getSysMe = (locale: Locale): SysMe => sysMes[locale];
 
 /** The "currently learning" line. Null when the text is empty, so the line is hidden. */
