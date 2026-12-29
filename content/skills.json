@@ -124,7 +124,7 @@
               "ask": "Keep this: we agreed on clay for 50 a kilo",
               "reply": "Kept. The shop's board says it too: clay, 50 a kilo."
             },
-            "limit": "It writes down no password, token or customer data, even if you said it yourself."
+            "limit": "Don't send it passwords, tokens or customer data. Whatever you send may be stored."
           },
           {
             "name": "task-keeper",
@@ -365,11 +365,11 @@
   "hear": {
     "title": "The model only has to understand you.",
     "body": [
-      "The rest is up to commands: days, sums, where a file goes, and keeping passwords out. That's why Ganjnameh isn't tied to any model. In our own exam a small, cheap one got nineteen of twenty.",
+      "The rest is up to commands: days, sums and where a file goes. That's why Ganjnameh isn't tied to any model. In our own exam a small, cheap one got nineteen of twenty.",
       "The exam comes with it: real messages in Persian, to try any model on."
     ],
     "from": "A voice message from Sara",
-    "message": "The kiln broke, so those 12 bowls have to wait two weeks. Clay went up too, 60 a kilo. Maybe I'll make mugs after New Year. And the page's password is now …",
+    "message": "The kiln broke, so those 12 bowls have to wait two weeks. Clay went up too, 60 a kilo. Maybe I'll make mugs after New Year.",
     "partsTitle": "Before the model does anything",
     "parts": [
       {
@@ -383,10 +383,6 @@
       {
         "kind": "An idea",
         "text": "Mugs, after New Year"
-      },
-      {
-        "kind": "A password",
-        "text": "Written down nowhere"
       }
     ]
   },
@@ -394,7 +390,7 @@
     "title": "Where your notes live",
     "body": [
       "On your own machine, in Markdown files that Obsidian opens too. There is no server and no account.",
-      "To be plain about one thing: whatever an AI reads goes to the company that runs it, like anything else you type to it. With a local model, nothing leaves."
+      "To be plain about one thing: whatever an AI reads goes to the company that runs it, like anything else you type to it. With a local model, nothing leaves. Don't send it passwords either: they may be stored."
     ]
   },
   "page": {
