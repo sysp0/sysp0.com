@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { LayerStack } from "@/components/brand/LayerStack";
+import { NoteBoard } from "@/components/brand/NoteBoard";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PathBar } from "@/components/layout/PathBar";
@@ -95,6 +96,10 @@ export function HomePage({ locale }: { locale: Locale }) {
             <li data-reveal className="map-card map-log" style={{ "--delay": 1 } as React.CSSProperties}>
               {cardHead("/log")}
               {log.length ? <ul>{log.map((entry, i) => <LogRow key={entry.slug} entry={entry} locale={locale} cover={i === 0} />)}</ul> : <Shell command="ls /log">total 0 · {site.home.log.empty}</Shell>}
+            </li>
+            <li data-reveal className="map-card map-skills">
+              {cardHead("/skills")}
+              <NoteBoard />
             </li>
           </ul>
         </section>

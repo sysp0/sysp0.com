@@ -4,7 +4,7 @@ import { localePath, LOCALES, SITE_URL, type PairedPath } from "@/lib/i18n";
 
 export const dynamic = "force-static";
 
-const PAIRED: PairedPath[] = ["/", "/me", "/sys/me", "/lab", "/log"];
+const PAIRED: PairedPath[] = ["/", "/me", "/sys/me", "/lab", "/log", "/skills"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paired = PAIRED.flatMap((path) =>

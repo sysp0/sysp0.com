@@ -4,7 +4,7 @@ export type Locale = (typeof LOCALES)[number];
 export const SITE_URL = "https://sysp0.com";
 
 // Index pages that exist in both languages; article translations are checked separately.
-export type PairedPath = "/" | "/me" | "/sys/me" | "/lab" | "/log";
+export type PairedPath = "/" | "/me" | "/sys/me" | "/lab" | "/log" | "/skills";
 
 /** English is the default home; existing inner-page URLs stay unchanged. */
 export function localePath(locale: Locale, path: string): string {

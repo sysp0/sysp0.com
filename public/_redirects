@@ -1,3 +1,6 @@
+# The plugin is also found by its name.
+/ganjnameh /skills 301
+/fa/ganjnameh /fa/skills 301
 # Keep existing image URLs working after moving assets into article folders.
 /blog/images/etl-1200.webp /blog/images/2026-10-23-etl-to-elt/etl-1200.19f53625.webp 301
 /blog/images/etl-600.webp /blog/images/2026-10-23-etl-to-elt/etl-600.1e2f7ec5.webp 301
