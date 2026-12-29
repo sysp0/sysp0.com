@@ -103,25 +103,36 @@ const SysMeSchema = z.object({
   ghost: z.object({ tag: z.string(), name: z.string(), text: z.string() }),
 });
 
-// The page of the plugin. The part of the title between two bars stands on the orange block.
+// The pages of the plugin. The part of the title between two bars stands on the orange block.
+const Skill = z.object({
+  name: z.string(), title: z.string(), about: z.string(),
+  says: z.array(z.string()).min(1), steps: z.array(z.string()).min(1),
+  example: z.object({ ask: z.string(), reply: z.string() }), limit: z.string(),
+});
 const SkillsSchema = z.object({
   metaTitle: z.string(),
   title: z.string().regex(/^[^|]*\|[^|]+\|[^|]*$/, "mark one part with |bars|"),
   lead: z.array(z.string()),
-  install: z.object({ commands: z.array(z.string()), copy: z.string(), copied: z.string() }),
   links: z.array(z.object({ label: z.string(), href: z.string().url() })),
-  talk: z.object({ title: z.string(), rows: z.array(z.object({ say: z.string(), happens: z.string() })) }),
-  demo: z.object({
-    title: z.string(), body: z.string(),
-    note: z.object({ date: z.string(), when: z.string(), text: z.string(), mark: z.string() }),
-    board: z.object({ title: z.string(), text: z.string(), source: z.string() }),
+  story: z.object({ title: z.string(), body: z.string() }),
+  install: z.object({
+    copy: z.string(), copied: z.string(),
+    ways: z.array(z.object({ title: z.string(), text: z.string(), commands: z.array(z.string()), foot: z.string() })),
+    works: z.object({ title: z.string(), text: z.string() }),
   }),
-  inside: z.object({
-    title: z.string(),
-    groups: z.array(z.object({ name: z.string(), title: z.string(), skills: z.array(z.object({ name: z.string(), about: z.string() })) })),
+  list: z.object({
+    title: z.string(), intro: z.string(), startWith: z.string(),
+    groups: z.array(z.object({ name: z.string(), title: z.string(), about: z.string(), start: z.string(), skills: z.array(Skill) })),
+  }),
+  hear: z.object({
+    title: z.string(), body: z.array(z.string()), from: z.string(), message: z.string(), partsTitle: z.string(),
+    parts: z.array(z.object({ kind: z.string(), text: z.string() })),
   }),
   privacy: z.object({ title: z.string(), body: z.array(z.string()) }),
-  start: z.object({ title: z.string(), steps: z.array(z.string()) }),
+  page: z.object({
+    all: z.string(), says: z.string(), steps: z.string(), example: z.string(), exampleNote: z.string(), you: z.string(), brain: z.string(),
+    limit: z.string(), source: z.string(), next: z.string(),
+  }),
 });
 
 export type Site = z.infer<typeof SiteSchema>;
@@ -136,6 +147,19 @@ const skills = { en: SkillsSchema.parse(skillsEn), fa: SkillsSchema.parse(skills
 
 export const getSite = (locale: Locale): Site => sites[locale];
 export const getSkills = (locale: Locale) => skills[locale];
+export const skillNames = skills.en.list.groups.flatMap((group) => group.skills.map((skill) => skill.name));
+
+/** One skill, its group, and the one after it; the last leads back to the first. */
+export function getSkill(locale: Locale, name: string) {
+  const { groups } = skills[locale].list;
+  const group = groups.find((one) => one.skills.some((skill) => skill.name === name))!;
+  const all = groups.flatMap((one) => one.skills);
+  const at = all.findIndex((skill) => skill.name === name);
+  return { skill: all[at], group, next: all[(at + 1) % all.length] };
+}
+
+/** What somebody says, in the quotation marks of the language. */
+export const quote = (locale: Locale, words: string) => (locale === "fa" ? `«${words}»` : `“${words}”`);
 export const getSysMe = (locale: Locale): SysMe => sysMes[locale];
 
 /** The "currently learning" line. Null when the text is empty, so the line is hidden. */

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_URL, localePath, pairedAlternates, type Locale, type PairedPath } from "./i18n";
-import { getSite, getSkills } from "./site";
+import { getSite, getSkill, getSkills } from "./site";
 
 const icons: Metadata["icons"] = { icon: "/favicon.svg" };
 
@@ -51,6 +51,22 @@ export function skillsMetadata(locale: Locale): Metadata {
     title,
     openGraph: {
       title, description, url: `${SITE_URL}${localePath(locale, "/skills")}`, siteName: "SYSP0", type: "website",
+      locale: locale === "fa" ? "fa_IR" : "en_US",
+      images: [{ url: "/skills-og.png", width: 1200, height: 630, alt: title }],
+    },
+  };
+}
+
+export function skillMetadata(locale: Locale, name: string): Metadata {
+  const { skill } = getSkill(locale, name);
+  const path = `/skills/${name}` as const;
+  const title = locale === "fa" ? `${skill.title} · گنج‌نامه` : `${skill.title} · Ganjnameh`;
+  return {
+    title,
+    description: skill.about,
+    alternates: pairedAlternates(locale, path),
+    openGraph: {
+      title, description: skill.about, url: `${SITE_URL}${localePath(locale, path)}`, siteName: "SYSP0", type: "website",
       locale: locale === "fa" ? "fa_IR" : "en_US",
       images: [{ url: "/skills-og.png", width: 1200, height: 630, alt: title }],
     },

@@ -10,13 +10,13 @@ Next.js 16 App Router + TypeScript, static export (`output: 'export'`), Tailwind
 - `npm run dev` / `npm run build` / `npm run lint` / `npx playwright test`
 
 ## Rules
-- Routes are concepts, not folders: `/`, `/me`, `/sys/me`, `/lab`, `/lab/[slug]`, `/log`, `/log/[slug]`, `/skills` (Ganjnameh, the second-brain plugin; its text is in `content/skills.json` and `content/fa/skills.json`). Never add `/about`, `/blog`, `/projects`.
+- Routes are concepts, not folders: `/`, `/me`, `/sys/me`, `/lab`, `/lab/[slug]`, `/log`, `/log/[slug]`, `/skills` (Ganjnameh, the second-brain plugin) and `/skills/[skill]`, one page for each of its skills. Their text is in `content/skills.json` and `content/fa/skills.json`; a skill needs a shape in `SkillGlyph` too. Never add `/about`, `/blog`, `/projects`.
 - Nav items show a title and its path (`/me /sys/me /lab /log /skills`).
 - Two actions only (`CdLink`): a flat orange block with a few words, and a plain link with an orange underline. No icon, no arrow in a box, no shadow under a button: the owner called that look machine-made. On English pages the command (`cd /sys/me`) shows on hover.
 - Every page shows its path at the top via `<PathBar>` (e.g. `sysp0.com/sys/me`).
 - On `/sys/me`, "what changed" is the largest text in each layer; stack and company are secondary.
 - Colors only from tokens (`content/brand.json` → `globals.css @theme`): carbon #191970, orange #FB5607, orange-ink #B63C00 (orange text on cream), cream #F6F5F2 (page bg), ink #10102C, muted #626278, line #DEDEE8.
-- The site has one picture: the stack (`LayerStack`). P0 is the orange base and every layer stands on the one before it. The headline's P0, the 404 page (one layer missing) and the lab's block drawings come from the same shapes in `src/lib/iso.ts`.
+- The site has one picture: the stack (`LayerStack`). P0 is the orange base and every layer stands on the one before it. The headline's P0, the 404 page (one layer missing) and the lab's block drawings come from the same shapes in `src/lib/iso.ts`. So do the icons of the skills: blocks that show what the skill does, on a tile in the colour of its group.
 - Header, path line and footer have one stylesheet, `src/styles/chrome.css`, used by Next.js and by the Docusaurus blog. Change them there. Every page sits in `.sysp0-frame` and starts with `PageHead`.
 - Fonts: JetBrains Mono (paths, labels, nav, buttons, wordmark), Space Grotesk (headings), Inter (body).
 - Wordmark: SYS carbon (white on dark) + P0 orange. Logo root circle is always orange.

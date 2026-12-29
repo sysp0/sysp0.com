@@ -5,6 +5,7 @@ export const SITE_URL = "https://sysp0.com";
 
 // Index pages that exist in both languages; article translations are checked separately.
 export type PairedPath = "/" | "/me" | "/sys/me" | "/lab" | "/log" | "/skills";
+export type SkillPath = `/skills/${string}`;
 
 /** English is the default home; existing inner-page URLs stay unchanged. */
 export function localePath(locale: Locale, path: string): string {
@@ -19,7 +20,7 @@ export function otherLocale(locale: Locale): Locale {
 }
 
 /** Canonical URL and hreflang links for a page that exists in both languages. */
-export function pairedAlternates(locale: Locale, path: PairedPath) {
+export function pairedAlternates(locale: Locale, path: PairedPath | SkillPath) {
   return {
     canonical: `${SITE_URL}${localePath(locale, path)}`,
     languages: {
