@@ -2,74 +2,411 @@
   "metaTitle": "Ganjnameh: a second brain that knows what holds today",
   "title": "A brain that knows what holds |today|.",
   "lead": [
-    "Ganjnameh is a second brain in plain files on your own machine. You say one sentence and it finds its place. You ask one question and the answer starts with what is true now.",
-    "It works in Claude Code, and Hermes brings it to Telegram. It speaks Persian first."
+    "Ganjnameh is a second brain in plain files on your own machine. Say a sentence and it lands in its place. Ask a question and the answer starts from what is true today."
   ],
-  "install": {
-    "commands": ["claude plugin marketplace add sysp0/ganjnameh", "claude plugin install ganjnameh@ganjnameh"],
-    "copy": "Copy",
-    "copied": "Copied"
-  },
   "links": [
-    { "label": "Source on GitHub", "href": "https://github.com/sysp0/ganjnameh" },
-    { "label": "Look around in an example brain", "href": "https://github.com/sysp0/ganjnameh-example" }
+    {
+      "label": "The code on GitHub",
+      "href": "https://github.com/sysp0/ganjnameh"
+    },
+    {
+      "label": "See an example brain",
+      "href": "https://github.com/sysp0/ganjnameh-example"
+    }
   ],
-  "talk": {
-    "title": "You only talk to it.",
-    "rows": [
-      { "say": "“Set up my brain.”", "happens": "A few short questions, and an empty folder becomes your second brain. If you want, it joins your Telegram." },
-      { "say": "“What did we decide on the price?”", "happens": "First the line that holds today, with its date and source. Then the notes behind it." },
-      { "say": "“I want a pricing expert.”", "happens": "It writes one from your own words and notes: what to read first, what to check, where to stop. You can ask it right away." },
-      { "say": "“What is on my list?”", "happens": "Things to do, apart from ideas. When one is done, its result updates what the brain knows." },
-      { "say": "Every Sunday it asks you.", "happens": "In your chat: “Does this still hold?” “Where did that end?” Seven questions at most, and the brain is true again." }
+  "story": {
+    "title": "Yesterday's note is yesterday's paper.",
+    "body": "It isn't wrong, it just belongs to yesterday. So notes stay as they were written, and every topic has a board that says where things stand now."
+  },
+  "install": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "ways": [
+      {
+        "title": "With Claude Code",
+        "text": "Install it, open an empty folder and say “set up my brain”.",
+        "commands": [
+          "claude plugin marketplace add sysp0/ganjnameh",
+          "claude plugin install ganjnameh@ganjnameh"
+        ],
+        "foot": "For a new version, say “update my brain”"
+      },
+      {
+        "title": "With Hermes alone, in Telegram",
+        "text": "Does your bot answer already? Send it the GitHub link and ask it to install this. If you have no bot yet, these two lines build one step by step.",
+        "commands": [
+          "git clone https://github.com/sysp0/ganjnameh ~/ganjnameh",
+          "python3 ~/ganjnameh/scripts/brain.py start"
+        ],
+        "foot": "Python 3.11 or newer, on Linux and macOS"
+      }
+    ],
+    "works": {
+      "title": "Works with any model",
+      "text": "14 open-source skills (MIT) for Claude Code, Hermes and Codex. No model is named in any of them."
+    }
+  },
+  "list": {
+    "title": "Skills",
+    "intro": "In the order you reach for them. Most people start with the first one, and after that they just talk.",
+    "startWith": "Start with",
+    "groups": [
+      {
+        "name": "setup",
+        "title": "Getting started",
+        "about": "Once, and again whenever you want a new helper.",
+        "start": "Set up my brain",
+        "skills": [
+          {
+            "name": "setup-brain",
+            "title": "Setting up",
+            "about": "Turns an empty folder into your second brain and brings it into your chat.",
+            "says": [
+              "Set up my brain",
+              "Connect it to Telegram",
+              "Update my brain"
+            ],
+            "steps": [
+              "Asks four short questions: who you are, what you're working on, how to talk to you, and what never to write down.",
+              "Asks where your tasks should live: in the brain, or as issues of a private GitHub or GitLab project.",
+              "Connects to your chat if you want it there. You pick its name and its tone.",
+              "Files one real sentence and finds it again, so you can see that it works."
+            ],
+            "example": {
+              "ask": "Set up my brain",
+              "reply": "Four short questions. First: who are you, and what do you do?"
+            },
+            "limit": "Signing in to the model and the chat is yours to do. No password or token ever enters the conversation."
+          },
+          {
+            "name": "new-expert",
+            "title": "Building a helper",
+            "about": "Turns one sentence into the expert or the skill you need.",
+            "says": [
+              "I want a pricing expert",
+              "Build an agent that reviews my photos",
+              "Put the sales report together every week"
+            ],
+            "steps": [
+              "Works out what you need from your words and your notes.",
+              "Writes its card: what to read first, what to work out, where to stop.",
+              "Connects it to Claude Code, Codex and Hermes, ready to be asked."
+            ],
+            "example": {
+              "ask": "I want a pricing expert",
+              "reply": "Done. It reads what each bowl costs you first, then tells you the floor. Try it: “A discount for New Year?”"
+            },
+            "limit": "The card is yours and stays in your brain. An update never touches it."
+          }
+        ]
+      },
+      {
+        "name": "keep",
+        "title": "Every day",
+        "about": "Keep things, find them, and let the brain stay honest.",
+        "start": "Keep this: …",
+        "skills": [
+          {
+            "name": "brain-capture",
+            "title": "Keeping things",
+            "about": "Puts a text, a link, a file or a voice message in its place.",
+            "says": [
+              "Keep this: …",
+              "Tidy the inbox",
+              "A YouTube link, with no word added"
+            ],
+            "steps": [
+              "Takes the message apart: news, tasks, ideas and dates, each on its own.",
+              "Files the note where it belongs and links it from there.",
+              "Says what this changes and updates the board of that topic."
+            ],
+            "example": {
+              "ask": "Keep this: we agreed on clay for 50 a kilo",
+              "reply": "Kept. The shop's board says it too: clay, 50 a kilo."
+            },
+            "limit": "It writes down no password, token or customer data, even if you said it yourself."
+          },
+          {
+            "name": "task-keeper",
+            "title": "Tasks",
+            "about": "Things to be done, apart from ideas and from what you only want to remember.",
+            "says": [
+              "I have to … by Thursday",
+              "What are my tasks?",
+              "That one is done"
+            ],
+            "steps": [
+              "Tells a task from an idea: until you say yes, it's an idea.",
+              "A command turns “Thursday” into a date; the model doesn't guess.",
+              "Asks what came of it when it's done, and updates what the brain believes."
+            ],
+            "example": {
+              "ask": "I have to service the kiln by Thursday",
+              "reply": "Noted: service the kiln, by Thursday 31 December."
+            },
+            "limit": "Personal tasks never leave your brain, even when your work tasks live on GitHub."
+          },
+          {
+            "name": "fact-keeper",
+            "title": "Facts about you",
+            "about": "What is true about you, with its source and how long it holds.",
+            "says": [
+              "Remember that I …",
+              "That's no longer so",
+              "What do you know about me?"
+            ],
+            "steps": [
+              "Keeps each one with its source and date.",
+              "Gives passing things a lifetime: “these days” holds for two weeks.",
+              "Asks once, when the time is up, whether it is still true."
+            ],
+            "example": {
+              "ask": "Remember that I don't work on Fridays",
+              "reply": "I will. I won't suggest anything for a Friday again."
+            },
+            "limit": "It never puts its own guess in place of your word."
+          },
+          {
+            "name": "goal-keeper",
+            "title": "Goals",
+            "about": "Your goals, and which work is closest to them.",
+            "says": [
+              "I have a goal",
+              "What should I spend this week on?",
+              "Does this serve my goal?"
+            ],
+            "steps": [
+              "Asks four things: what, why, how you'll know, and by when.",
+              "Ties every project and everything you learn to its goal.",
+              "Says what is closest right now, and why."
+            ],
+            "example": {
+              "ask": "What should I spend this week on?",
+              "reply": "Working out your prices. It's closest to your first goal: 30 bowls a month, at a profit."
+            },
+            "limit": "The choice stays yours. It only shows you the map."
+          },
+          {
+            "name": "librarian",
+            "title": "The librarian",
+            "about": "Once a week it looks for things that may no longer be true.",
+            "says": [
+              "Weekly review",
+              "What has gone stale?",
+              "Where did that end up?"
+            ],
+            "steps": [
+              "Finds lines that say “now” although their time is up.",
+              "Settles whatever newer notes already answer.",
+              "Asks about the rest in one short message, seven questions at most."
+            ],
+            "example": {
+              "ask": "The kiln isn't 300 any more, it's 350",
+              "reply": "Changed: 350 for each firing. Shall I work out the price of a bowl again?"
+            },
+            "limit": "Nothing is deleted. The old line moves to the history."
+          }
+        ]
+      },
+      {
+        "name": "learn",
+        "title": "Learning",
+        "about": "From your own work, not from a general course.",
+        "start": "Ask the business expert …",
+        "skills": [
+          {
+            "name": "experts",
+            "title": "Experts",
+            "about": "A business colleague and a senior engineer who read your notes before they answer.",
+            "says": [
+              "Ask the business expert",
+              "What would the senior say?",
+              "What does runway mean?"
+            ],
+            "steps": [
+              "Reads your goals and your notes first.",
+              "Works out every number with a command, not from memory.",
+              "Teaches or advises, and says how sure it is."
+            ],
+            "example": {
+              "ask": "Should I give 20% off for New Year?",
+              "reply": "That makes 720, only 25 above your floor. Give ten: 810."
+            },
+            "limit": "It advises. You decide."
+          },
+          {
+            "name": "product-scenario-explainer",
+            "title": "From zero",
+            "about": "One concept, with a story and a question to practise on.",
+            "says": [
+              "Start from zero",
+              "I don't get it",
+              "Teach me business"
+            ],
+            "steps": [
+              "Starts where you say you are.",
+              "Tells a short story in which the problem shows itself.",
+              "Changes one thing and asks what happens now."
+            ],
+            "example": {
+              "ask": "What is a margin?",
+              "reply": "You sell a bowl for 900 and it costs you 695. The 205 between them is the margin. Now take 20% off the price: what's left?"
+            },
+            "limit": "One new idea at a time."
+          },
+          {
+            "name": "mentor-log",
+            "title": "What people taught you",
+            "about": "What you learned from someone, and what to ask them next.",
+            "says": [
+              "I learned this from Mina …",
+              "Mina said …",
+              "What have I learned from Mina?"
+            ],
+            "steps": [
+              "Keeps their own words untouched.",
+              "Sorts out the lesson, the next question and the promises.",
+              "Puts the promises on your task list, with a date."
+            ],
+            "example": {
+              "ask": "I talked to Mina. She said never go below the floor. I promised her the price list by Friday",
+              "reply": "The lesson is noted, and your promise is a task: price list, by Friday 1 January."
+            },
+            "limit": "When it isn't clear who said what, it asks."
+          },
+          {
+            "name": "decision-card",
+            "title": "Decision cards",
+            "about": "One design question a day, in your own words.",
+            "says": [
+              "What's today's question?",
+              "Make a decision card"
+            ],
+            "steps": [
+              "Takes a question from what you're working on today.",
+              "Hears your answer first.",
+              "Keeps the decision on a four-line card you can come back to."
+            ],
+            "example": {
+              "ask": "What's today's question?",
+              "reply": "Keep the orders in a notebook or in a table? Tell me first which one, and why."
+            },
+            "limit": "It won't give its answer before yours."
+          },
+          {
+            "name": "product-research-log",
+            "title": "Research with a trail",
+            "about": "One question, its evidence and the whole path of the search.",
+            "says": [
+              "Find out whether …",
+              "Go on with that research"
+            ],
+            "steps": [
+              "Picks one question and says what would answer it.",
+              "Goes to the original source first.",
+              "Writes down every search, also the ones that led nowhere."
+            ],
+            "example": {
+              "ask": "Find out why the turquoise glaze cracks",
+              "reply": "The sources point at the temperature. Next step: three test bowls at 1020 degrees."
+            },
+            "limit": "It keeps what it saw apart from what it guesses."
+          }
+        ]
+      },
+      {
+        "name": "share",
+        "title": "Sharing",
+        "about": "When you have something to say.",
+        "start": "Make this idea a post",
+        "skills": [
+          {
+            "name": "linkedin-post",
+            "title": "A LinkedIn post",
+            "about": "From an idea to a post that has its sources.",
+            "says": [
+              "Make this idea a post",
+              "Look over this draft"
+            ],
+            "steps": [
+              "Turns the idea into one claim for one kind of reader.",
+              "Finds a first-hand source for every claim.",
+              "Writes in your voice and keeps every version."
+            ],
+            "example": {
+              "ask": "I want to write about pricing handmade things",
+              "reply": "In one sentence: whoever leaves out their own wage gives the customer a present. Is that it?"
+            },
+            "limit": "Publishing is up to you."
+          },
+          {
+            "name": "linkedin-review",
+            "title": "After it's out",
+            "about": "From comments and numbers to the lesson for the next one.",
+            "says": [
+              "How did my post do?",
+              "Draft replies to these comments"
+            ],
+            "steps": [
+              "Puts the numbers beside the post after a day and after a week.",
+              "Drafts replies in your voice.",
+              "Takes one lesson into the next post."
+            ],
+            "example": {
+              "ask": "How did my post do?",
+              "reply": "Most comments were about the first line. Open the next one with a real number too."
+            },
+            "limit": "It draws no rule from a single post."
+          }
+        ]
+      }
     ]
   },
-  "demo": {
-    "title": "Yesterday’s note is yesterday’s newspaper.",
-    "body": "It is not wrong, it is just from yesterday. So notes are never rewritten, and every topic has one board that says what holds now. Here is a made-up potter who learned to count her own hours.",
-    "note": { "date": "2026-11-05", "when": "Note, 5 November", "text": "Every bowl costs 450 thousand toman.", "mark": "Replaced on 20 November. It stays, and says so." },
-    "board": { "title": "What holds today", "text": "A bowl costs me 695 and sells for 900 thousand toman. Never below the floor.", "source": "From “The new price”, 20 November" }
-  },
-  "inside": {
-    "title": "What is inside",
-    "groups": [
-      { "name": "setup", "title": "Set up", "skills": [
-        { "name": "setup-brain", "about": "Start here. Turns a folder into your second brain and brings it into your chat." },
-        { "name": "new-expert", "about": "Builds the expert or the skill you ask for, and connects it to every tool." }
-      ] },
-      { "name": "keep", "title": "Keep", "skills": [
-        { "name": "brain-capture", "about": "Files a text, a link, a file or a voice message where it belongs." },
-        { "name": "task-keeper", "about": "Things to do, apart from ideas and things to remember." },
-        { "name": "fact-keeper", "about": "What is true about you, with a source and an expiry date." },
-        { "name": "goal-keeper", "about": "Your goals, and which work is closest to them." },
-        { "name": "librarian", "about": "The weekly review that keeps the brain true." }
-      ] },
-      { "name": "learn", "title": "Learn", "skills": [
-        { "name": "experts", "about": "A business and a senior expert who read your notes before they answer." },
-        { "name": "product-scenario-explainer", "about": "One idea from zero, with a story and a question to try." },
-        { "name": "mentor-log", "about": "What you learned from somebody, and what to ask them next." },
-        { "name": "decision-card", "about": "One design question a day, answered in your own words." },
-        { "name": "product-research-log", "about": "One question, its evidence and the whole trail." }
-      ] },
-      { "name": "share", "title": "Share", "skills": [
-        { "name": "linkedin-post", "about": "From an idea to a post that has sources." },
-        { "name": "linkedin-review", "about": "From comments and numbers to the lesson for the next one." }
-      ] }
+  "hear": {
+    "title": "The model only has to understand you.",
+    "body": [
+      "The rest is up to commands: days, sums, where a file goes, and keeping passwords out. That's why Ganjnameh isn't tied to any model. In our own exam a small, cheap one got nineteen of twenty.",
+      "The exam comes with it: real messages in Persian, to try any model on."
+    ],
+    "from": "A voice message from Sara",
+    "message": "The kiln broke, so those 12 bowls have to wait two weeks. Clay went up too, 60 a kilo. Maybe I'll make mugs after New Year. And the page's password is now …",
+    "partsTitle": "Before the model does anything",
+    "parts": [
+      {
+        "kind": "A task that moved",
+        "text": "12 bowls, now by Tuesday 12 January"
+      },
+      {
+        "kind": "Something changed",
+        "text": "Clay, 60 a kilo"
+      },
+      {
+        "kind": "An idea",
+        "text": "Mugs, after New Year"
+      },
+      {
+        "kind": "A password",
+        "text": "Written down nowhere"
+      }
     ]
   },
   "privacy": {
     "title": "Where your notes live",
     "body": [
-      "On your own machine, in Markdown files that also open in Obsidian. There is no server and no account.",
-      "One honest line: what an AI reads goes to the company behind that AI, like anything you type to it. With a local model nothing leaves."
+      "On your own machine, in Markdown files that Obsidian opens too. There is no server and no account.",
+      "To be plain about one thing: whatever an AI reads goes to the company that runs it, like anything else you type to it. With a local model, nothing leaves."
     ]
   },
-  "start": {
-    "title": "Start in three steps",
-    "steps": [
-      "Install the plugin. You need Python 3.11 or newer.",
-      "Open an empty folder and say “set up my brain”.",
-      "Tell it one thing you want to remember."
-    ]
+  "page": {
+    "all": "All skills",
+    "says": "When you say",
+    "steps": "This happens",
+    "example": "An example",
+    "exampleNote": "Sara isn't real. She sells ceramic bowls, and the example brain is hers.",
+    "you": "Sara",
+    "brain": "Brain",
+    "limit": "Where it stops",
+    "source": "Its full text on GitHub",
+    "next": "Next"
   }
 }
