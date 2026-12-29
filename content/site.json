@@ -154,14 +154,25 @@
   },
   "footer": {
     "tagline": "There is always another P0.",
-    "copyright": "© 2026 sysp0.com"
+    "copyright": "© 2026 sysp0.com",
+    "contacts": [
+      {
+        "label": "email",
+        "href": "mailto:syspo8@gmail.com"
+      },
+      {
+        "label": "github",
+        "href": "https://github.com/sysp0"
+      },
+      {
+        "label": "linkedin",
+        "href": "https://www.linkedin.com/in/syspo/"
+      }
+    ]
   },
   "notFound": {
-    "message": "cd: no such file or directory",
-    "cta": {
-      "label": "cd /",
-      "href": "/"
-    }
+    "title": "No such file or directory.",
+    "body": "A layer is missing here. The rest of the system still stands."
   },
   "lab": {
     "subtitle": "where things become possible",
@@ -218,7 +229,10 @@
     "switchTo": "fa",
     "switchLabel": "فارسی",
     "homeLabel": "SYSP0 home",
-    "navigationLabel": "Main navigation"
+    "navigationLabel": "Main navigation",
+    "footerLabel": "Footer links",
+    "contactLabel": "Contact",
+    "now": "Now:"
   },
   "meta": {
     "description": "Reza's engineering system: backend, infrastructure, data & AI. Start at P0. Build the system.",

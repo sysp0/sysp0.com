@@ -1,31 +1,21 @@
 import Link from "next/link";
 
-// Shared navigation action: readable label, optional command caption, and a directional cue.
+// The site's two actions: an orange block, like P0 in the headline, and a plain underlined link. No icon and no shadow: the words do the work.
 export function CdLink({
   href,
   children,
   variant = "primary",
-  caption,
+  command,
 }: {
   href: string;
   children: React.ReactNode;
   variant?: "primary" | "secondary";
-  caption?: string;
+  /** Shown on hover on English pages, e.g. cd /sys/me. */
+  command?: string;
 }) {
   return (
-    <Link
-      href={href}
-      className={`cd-link cd-link-${variant}`}
-    >
-      <span className="flex flex-col gap-1 text-start">
-        <span className="text-sm font-bold sm:text-base">{children}</span>
-        {caption && <bdi dir="ltr" className="font-mono text-[11px] font-medium">{caption}</bdi>}
-      </span>
-      <span aria-hidden="true" className="cd-link-arrow">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M19 12H5m6-6-6 6 6 6" />
-        </svg>
-      </span>
+    <Link href={href} title={command} className={`cd-link cd-link-${variant}`}>
+      {children}
     </Link>
   );
 }

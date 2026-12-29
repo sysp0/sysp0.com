@@ -28,6 +28,9 @@ const SiteSchema = z.object({
     switchLabel: z.string(),
     homeLabel: z.string(),
     navigationLabel: z.string(),
+    footerLabel: z.string(),
+    contactLabel: z.string(),
+    now: z.string(),
   }),
   home: z.object({
     hero: z.object({ eyebrow: z.string(), title: z.string(), intro: z.string(), ctas: z.array(Cta) }),
@@ -57,7 +60,8 @@ const SiteSchema = z.object({
     emptyCategory: z.string(), backToBlog: z.string(), tagTitle: z.string(), tagIntro: z.string(),
     tagPosts: z.string(), allTags: z.string(), tagsIntro: z.string(),
   }),
-  footer: z.object({ tagline: z.string(), copyright: z.string() }),
+  notFound: z.object({ title: z.string(), body: z.string() }),
+  footer: z.object({ tagline: z.string(), copyright: z.string(), contacts: z.array(z.object({ label: z.string(), href: z.string() })) }),
   meta: z.object({
     description: z.string(),
     me: z.string(),

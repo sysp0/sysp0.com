@@ -3,7 +3,7 @@ import { getSite, getSysMe } from "@/lib/site";
 import { localePath, type Locale } from "@/lib/i18n";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PathBar } from "@/components/layout/PathBar";
+import { PageHead } from "@/components/layout/PageHead";
 import { LayerCard } from "@/components/sys/LayerCard";
 
 const stagePaths = [
@@ -21,31 +21,28 @@ export function SysMePage({ locale }: { locale: Locale }) {
   return (
     <>
       <Header locale={locale} path="/sys/me" active="/sys/me" />
-      <main className="journey-page flex flex-col gap-8 px-5 pt-12 pb-24 sm:px-10 sm:pt-16 lg:px-16">
-        <div className="flex flex-col gap-5">
-          <PathBar path={localePath(locale, "/sys/me")} />
-          <h1 className="font-display text-5xl leading-[1.05] font-bold tracking-[-0.03em] text-carbon sm:text-7xl">
-            {sysMe.title}
-          </h1>
-          <div className="max-w-[720px] space-y-4 text-lg leading-8 text-muted sm:text-[21px]">
+      <main className="sysp0-frame flex-1 pt-6 pb-24 sm:pt-9 lg:pb-32">
+        <PageHead path={localePath(locale, "/sys/me")} title={sysMe.title}>
+          <div className="lead space-y-3">
             {sysMe.intro.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
-          <nav className="journey-map" aria-label={sysMe.title}>
+        </PageHead>
+        <nav className="journey-map" aria-label={sysMe.title}>
           <ol>
             {layers.map((l, i) => (
               <li key={l.id}>
                 <a href={`#${l.id}`}>
-                  <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={stagePaths[i]} /></svg>
+                  <span className="journey-icon">
+                    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={stagePaths[i]} /></svg>
+                  </span>
                   <span><strong>{l.name}</strong><span className="journey-period"><bdi>{l.period}</bdi></span></span>
-                  <span className="journey-map-arrow" aria-hidden="true">→</span>
                 </a>
               </li>
             ))}
           </ol>
-          </nav>
-        </div>
+        </nav>
 
-        <ol className="mt-6 flex flex-col gap-8">
+        <ol className="mt-14 flex flex-col gap-8 lg:mt-20">
           {layers.map((layer, i) => (
             <LayerCard key={layer.id} layer={layer} first={i === 0} last={false} ui={ui} />
           ))}
@@ -54,11 +51,11 @@ export function SysMePage({ locale }: { locale: Locale }) {
               <div className="absolute start-5 top-0 h-[30px] w-[2.5px] bg-carbon" />
               <div className="now-dot absolute start-2.5 top-[30px] size-[22px] rounded-full bg-orange" />
             </div>
-            <div className="journey-next flex flex-1 items-center gap-6 rounded-[28px] bg-chip px-6 py-7 sm:px-10 sm:py-10">
-              <p className="font-sans text-xl leading-9 text-carbon sm:text-2xl">
+            <div className="flex flex-1 items-center rounded-[28px] bg-chip px-6 py-8 sm:px-10 sm:py-11">
+              <p className="statement font-medium text-carbon">
                 {sysMe.ghost.text.split(/(P0|\/lab)/).map((part, i) =>
                   part === "P0" ? (
-                    <bdi key={i} className="font-sans text-orange-ink">
+                    <bdi key={i} className="text-orange-ink">
                       {part}
                     </bdi>
                   ) : part === "/lab" ? (

@@ -30,6 +30,7 @@ const LogSchema = z.object({
   date: z.preprocess((value) => value instanceof Date ? value.toISOString().slice(0, 10) : value, z.string()),
   tags: z.array(z.string().regex(/^[\x20-\x7E]+$/, "use English tag labels")).default([]),
   summary: z.string().optional(),
+  image: z.string().url().optional(),
   placeholder: z.boolean().default(false),
 });
 

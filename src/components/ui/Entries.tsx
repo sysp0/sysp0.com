@@ -1,20 +1,17 @@
+import { BlockGlyph } from "@/components/brand/BlockGlyph";
 import { SiteLink as Link } from "@/components/ui/SiteLink";
 import type { LabEntry, LogEntry } from "@/lib/content";
 import { localePath, type Locale } from "@/lib/i18n";
 
 // Lab entries are English only; log entries use the selected language.
 export function EnTag() {
-  return (
-    <span className="rounded-md bg-line px-1.5 py-0.5 font-mono text-[11px] tracking-wide text-muted">EN</span>
-  );
+  return <span className="rounded-md bg-line px-1.5 py-0.5 font-mono text-[11px] text-muted">EN</span>;
 }
 
 const island = (locale: Locale) => (locale === "fa" ? ({ dir: "ltr", lang: "en" } as const) : {});
 
 export function Sample() {
-  return (
-    <span className="rounded-md bg-line px-2 py-0.5 font-mono text-[11px] tracking-wide text-muted uppercase">sample</span>
-  );
+  return <span className="rounded-md bg-line px-2 py-0.5 font-mono text-[11px] text-muted uppercase">sample</span>;
 }
 
 export function StatusBadge({ status }: { status: string }) {
@@ -25,36 +22,75 @@ export function StatusBadge({ status }: { status: string }) {
   );
 }
 
+function LabBadges({ entry, locale }: { entry: LabEntry; locale: Locale }) {
+  return (
+    <span className="flex items-center gap-2">
+      {locale === "fa" && <EnTag />}
+      {entry.placeholder && <Sample />}
+      <StatusBadge status={entry.status} />
+    </span>
+  );
+}
+
+/** One line in the home page's /lab card. */
 export function LabRow({ entry, locale = "en" }: { entry: LabEntry; locale?: Locale }) {
   return (
-    <li className="border-t border-line first:border-t-0" {...island(locale)}>
-      <Link
-        href={`/lab/${entry.slug}`}
-        className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 py-5"
-      >
-        <span className="min-w-0 font-mono font-bold wrap-anywhere text-carbon transition-colors group-hover:text-orange-ink">
-          {entry.title}
+    <li {...island(locale)}>
+      <Link href={`/lab/${entry.slug}`} className="entry-row group">
+        <BlockGlyph name={entry.slug} className="entry-glyph" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-mono font-bold wrap-anywhere text-carbon group-hover:text-orange-ink">{entry.title}</span>
+          <span className="block text-[15px] leading-6 text-muted">{entry.summary}</span>
         </span>
-        <span className="col-span-2 row-start-2 text-[15px] leading-7 text-muted">{entry.summary}</span>
-        <span className="col-start-2 row-start-1 flex flex-wrap items-center justify-end gap-2">
-          {locale === "fa" && <EnTag />}
-          {entry.placeholder && <Sample />}
-          <StatusBadge status={entry.status} />
+        <span className="hidden sm:block"><LabBadges entry={entry} locale={locale} /></span>
+      </Link>
+    </li>
+  );
+}
+
+/** One experiment on the /lab page. */
+export function LabCard({ entry, locale = "en" }: { entry: LabEntry; locale?: Locale }) {
+  return (
+    <li data-reveal {...island(locale)}>
+      <Link href={`/lab/${entry.slug}`} className="lab-card group">
+        <span className="lab-card-art"><BlockGlyph name={entry.slug} /></span>
+        <span className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
+          <span className="flex items-start justify-between gap-3">
+            <span className="min-w-0 font-mono text-lg font-bold wrap-anywhere text-carbon group-hover:text-orange-ink">{entry.title}</span>
+            <LabBadges entry={entry} locale={locale} />
+          </span>
+          <span className="text-base leading-7 text-muted">{entry.summary}</span>
+          <span className="mt-auto flex flex-wrap gap-2 pt-3">
+            {entry.tags.map((tag) => <span key={tag} className="chip">{tag}</span>)}
+          </span>
         </span>
       </Link>
     </li>
   );
 }
 
-export function LogRow({ entry, locale = "en" }: { entry: LogEntry; locale?: Locale }) {
+export function EntryDate({ date, locale }: { date: string; locale: Locale }) {
   return (
-    <li className="border-t border-line first:border-t-0">
-      <Link href={localePath(locale, `/log/${entry.slug}`)} className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6">
-        <time dateTime={entry.date} dir="ltr" className="font-mono text-sm text-muted sm:w-28 sm:shrink-0">{new Date(`${entry.date}T00:00:00Z`).toLocaleDateString(locale === "fa" ? "fa-IR" : "en-CA", { timeZone: "UTC" })}</time>
-        <span className="flex-1 font-display text-lg font-medium text-carbon transition-colors group-hover:text-orange-ink">
-          {entry.title}
+    <time dateTime={date} className="text-sm text-muted">
+      {new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`))}
+    </time>
+  );
+}
+
+/** A post in the home page's /log card. The newest one shows its cover. */
+export function LogRow({ entry, locale = "en", cover = false }: { entry: LogEntry; locale?: Locale; cover?: boolean }) {
+  return (
+    <li>
+      <Link href={localePath(locale, `/log/${entry.slug}`)} className={`group ${cover ? "log-cover" : "entry-row"}`}>
+        {cover && entry.image && (
+          // eslint-disable-next-line @next/next/no-img-element -- static export, and the cover is already a small WebP
+          <img src={entry.image.replace("https://sysp0.com", "")} alt="" width={1200} height={800} loading="lazy" />
+        )}
+        <span className="flex min-w-0 flex-col gap-1.5">
+          <EntryDate date={entry.date} locale={locale} />
+          <span className="font-display text-xl leading-snug font-bold text-balance text-carbon group-hover:text-orange-ink">{entry.title}</span>
+          {entry.placeholder && <Sample />}
         </span>
-        {entry.placeholder && <Sample />}
       </Link>
     </li>
   );

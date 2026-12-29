@@ -11,14 +11,17 @@ Next.js 16 App Router + TypeScript, static export (`output: 'export'`), Tailwind
 
 ## Rules
 - Routes are concepts, not folders: `/`, `/me`, `/sys/me`, `/lab`, `/lab/[slug]`, `/log`, `/log/[slug]`. Never add `/about`, `/blog`, `/projects`.
-- Nav items are the paths themselves (`/me /sys/me /lab /log`). Buttons read like commands: `cd /sys/me`.
+- Nav items show a title and its path (`/me /sys/me /lab /log`).
+- Two actions only (`CdLink`): a flat orange block with a few words, and a plain link with an orange underline. No icon, no arrow in a box, no shadow under a button: the owner called that look machine-made. On English pages the command (`cd /sys/me`) shows on hover.
 - Every page shows its path at the top via `<PathBar>` (e.g. `sysp0.com/sys/me`).
 - On `/sys/me`, "what changed" is the largest text in each layer; stack and company are secondary.
-- Colors only from tokens (`content/brand.json` → `globals.css @theme`): carbon #10316B, orange #F96E2A, cream #F5F4EF (page bg), ink #0F1B33, muted #5E6577, line #E2DFD6.
+- Colors only from tokens (`content/brand.json` → `globals.css @theme`): carbon #191970, orange #FB5607, orange-ink #B63C00 (orange text on cream), cream #F6F5F2 (page bg), ink #10102C, muted #626278, line #DEDEE8.
+- The site has one picture: the stack (`LayerStack`). P0 is the orange base and every layer stands on the one before it. The headline's P0, the 404 page (one layer missing) and the lab's block drawings come from the same shapes in `src/lib/iso.ts`.
+- Header, path line and footer have one stylesheet, `src/styles/chrome.css`, used by Next.js and by the Docusaurus blog. Change them there. Every page sits in `.sysp0-frame` and starts with `PageHead`.
 - Fonts: JetBrains Mono (paths, labels, nav, buttons, wordmark), Space Grotesk (headings), Inter (body).
 - Wordmark: SYS carbon (white on dark) + P0 orange. Logo root circle is always orange.
-- Avoid (owner dislikes): dotted grids, big background circles, light-themed terminals, pure black next to light colors, the word `me` after a shell prompt.
-- Site copy is English. Keep layout i18n-ready for a future `/fa` RTL version (Vazirmatn).
+- Avoid (owner dislikes): boxed arrows and 3D shadows on buttons, small labels above headings, pulsing dots, dotted grids, big background circles, light-themed terminals, pure black next to light colors, the word `me` after a shell prompt.
+- Site copy is English and Persian (`/fa`, RTL, Vazirmatn). Check both, on a phone too. Do not use `:dir()` in CSS: the build rewrites it by language and mirrors English parts of Persian pages; use `[dir="rtl"]`.
 - Entries with `placeholder: true` are hidden in production builds.
 - Mobile-first responsive; desktop reference width 1440 with 80px gutters.
 - Make small, comparable changes; keep the previous good version when exploring alternatives.

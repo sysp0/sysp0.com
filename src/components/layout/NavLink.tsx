@@ -6,21 +6,18 @@ import Link from "next/link";
 export function NavLink({
   href,
   children,
-  className,
   "aria-current": current,
 }: {
   href: string;
   children: React.ReactNode;
-  className: string;
   "aria-current"?: "page";
 }) {
   if (/^\/(?:fa\/)?log(?:\/|$)/.test(href)) {
-    return <a href={href} className={className} aria-current={current}>{children}</a>;
+    return <a href={href} aria-current={current}>{children}</a>;
   }
   return (
     <Link
       href={href}
-      className={className}
       aria-current={current}
       onNavigate={() => {
         if (window.location.pathname === href) {

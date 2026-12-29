@@ -153,14 +153,25 @@
   },
   "footer": {
     "tagline": "There is always another P0.",
-    "copyright": "© 2026 sysp0.com"
+    "copyright": "© 2026 sysp0.com",
+    "contacts": [
+      {
+        "label": "email",
+        "href": "mailto:syspo8@gmail.com"
+      },
+      {
+        "label": "github",
+        "href": "https://github.com/sysp0"
+      },
+      {
+        "label": "linkedin",
+        "href": "https://www.linkedin.com/in/syspo/"
+      }
+    ]
   },
   "notFound": {
-    "message": "cd: no such file or directory",
-    "cta": {
-      "label": "cd /",
-      "href": "/"
-    }
+    "title": "همچین صفحه‌ای نیست.",
+    "body": "یه لایه این‌جا جا افتاده. بقیهٔ سیستم سر جاشه."
   },
   "lab": {
     "subtitle": "جایی که چیزها ممکن می‌شن",
@@ -213,7 +224,10 @@
     "switchTo": "en",
     "switchLabel": "English",
     "homeLabel": "صفحهٔ اصلی SYSP0",
-    "navigationLabel": "ناوبری اصلی"
+    "navigationLabel": "ناوبری اصلی",
+    "footerLabel": "پیوندهای پایین صفحه",
+    "contactLabel": "راه‌های تماس",
+    "now": "الان:"
   },
   "meta": {
     "description": "سیستم مهندسی رضا: بک‌اند، زیرساخت، داده و هوش مصنوعی. از P0 شروع کن. سیستم رو بساز.",
