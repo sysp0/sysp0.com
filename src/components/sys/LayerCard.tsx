@@ -2,7 +2,7 @@ import type { Layer, Site } from "@/lib/site";
 import { Architecture } from "./Architecture";
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <p className="journey-label font-sans text-sm leading-6 font-medium text-muted">{children}</p>;
+  return <p className="text-sm leading-6 font-medium text-muted">{children}</p>;
 }
 
 function List({ items }: { items: string[] }) {
@@ -26,7 +26,7 @@ export function LayerCard({ layer, first, last, ui }: { layer: Layer; first: boo
   ].filter((c) => c.items.length > 0);
 
   return (
-    <li id={layer.id} data-reveal className="relative flex scroll-mt-28">
+    <li id={layer.id} data-reveal className="relative flex">
       <div className="relative hidden w-[72px] shrink-0 sm:block" aria-hidden="true">
         <div
           className={`absolute start-5 w-[2.5px] bg-carbon ${first ? "top-10" : "top-0"} ${last ? "h-10" : "-bottom-8"}`}
@@ -38,12 +38,12 @@ export function LayerCard({ layer, first, last, ui }: { layer: Layer; first: boo
         />
       </div>
 
-      <article className="journey-layer flex min-w-0 flex-1 flex-col gap-8 rounded-[28px] bg-white p-6 sm:p-10">
+      <article className="journey-layer flex min-w-0 flex-1 flex-col gap-9 rounded-[28px] bg-white p-6 sm:p-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-12">
           <div className="flex shrink-0 flex-col gap-2 lg:w-[240px]">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="font-display text-[28px] leading-10 font-bold text-carbon">{layer.name}</h2>
-              <bdi className="journey-tag font-sans text-sm text-muted">{layer.tag}</bdi>
+              <bdi className="font-mono text-sm font-bold text-orange-ink">{layer.tag}</bdi>
             </div>
             <p className="font-sans text-sm leading-6 text-muted tabular-nums">
               <bdi>{layer.period}</bdi><br /><bdi>{layer.where}</bdi>
@@ -56,7 +56,7 @@ export function LayerCard({ layer, first, last, ui }: { layer: Layer; first: boo
           </div>
           <div className="flex flex-1 flex-col gap-3.5">
             <Label>{ui.whatChanged}</Label>
-            <p className="font-display text-xl leading-9 font-medium text-carbon border-s-[3px] border-orange ps-5 sm:text-2xl">
+            <p className="what-changed">
               {layer.whatChanged}
             </p>
           </div>
@@ -77,7 +77,7 @@ export function LayerCard({ layer, first, last, ui }: { layer: Layer; first: boo
           {layer.stack.map((s) => (
             <span
               key={s}
-              className="rounded-lg bg-chip px-3 py-1.5 font-sans text-sm text-carbon transition-colors hover:bg-carbon hover:text-white"
+              className="chip"
             >
               {s}
             </span>

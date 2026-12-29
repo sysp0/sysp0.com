@@ -2,6 +2,7 @@ import React from 'react';
 import sites from '../../sites';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useLocation} from '@docusaurus/router';
+import {Logo} from '../../../../src/components/brand/Logo';
 
 export default function Navbar() {
   const {i18n: {currentLocale: locale}, siteConfig: {customFields: {articleSlugs}}} = useDocusaurusContext();
@@ -13,11 +14,11 @@ export default function Navbar() {
   const counterpart = articleSlugs[other].includes(slug) ? `/log/${slug}` : '/log';
   return (
     <header className="navbar sysp0-header">
-      <div className="sysp0-header-inner">
-        <a className="sysp0-brand" href={to('/')} aria-label={site.ui.homeLabel}><img src="/brand/sysp0-logo-color.svg" alt="SYSP0" width="132" height="40" /></a>
+      <div className="sysp0-frame sysp0-header-inner">
+        <a className="sysp0-brand" href={to('/')} aria-label={site.ui.homeLabel}><Logo /></a>
         <nav className="sysp0-nav" dir={locale === 'fa' ? 'rtl' : 'ltr'} aria-label={site.ui.navigationLabel}>
           {site.nav.map((item) => <a key={item.path} href={to(item.path)} aria-current={item.path === '/log' ? 'page' : undefined}>
-            <span>{item.title}</span><code dir="ltr">{item.label}</code>
+            <span className="sysp0-nav-title">{item.title}</span><span dir="ltr" className="sysp0-nav-path">{item.label}</span>
           </a>)}
         </nav>
         <details className="sysp0-language">

@@ -11,6 +11,12 @@ for (const color of ["carbon", "orange", "cream", "ink", "muted", "line"]) {
   assert.ok(css.includes(`--color-${color}: ${brand[color].toLowerCase()}`), `${color} token drift`);
 }
 
+// The blog keeps its own copy of the tokens that src/styles/chrome.css needs.
+const blogCss = readFileSync(new URL("../blog/src/css/custom.css", import.meta.url), "utf8").toLowerCase();
+for (const [name, value] of blogCss.matchAll(/--color-([a-z-]+): (#[0-9a-f]{6})/g).map(([, name, value]) => [name, value])) {
+  assert.ok(css.includes(`--color-${name}: ${value}`), `blog ${name} token drift`);
+}
+
 function luminance(hex) {
   const channels = hex.slice(1).match(/../g).map((channel) => parseInt(channel, 16) / 255);
   return channels.map((v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
