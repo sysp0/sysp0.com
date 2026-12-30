@@ -50,7 +50,8 @@ for (const file of ["en.html", "me.html"]) {
 }
 for (const prefix of ["", "fa/"]) {
   const html = readFileSync(new URL(`../out/${prefix}skills.html`, import.meta.url), "utf8");
-  assert.ok(html.includes("claude plugin marketplace add sysp0/ganjnameh"), `${prefix}skills: the install command renders without JavaScript`);
+  const commands = [...html.matchAll(/<code\b[^>]*>(.*?)<\/code>/gs)].map(([, code]) => code.replace(/<[^>]*>/g, ""));
+  assert.ok(commands.includes("claude plugin marketplace add sysp0/ganjnameh"), `${prefix}skills: the install command renders without JavaScript`);
   assert.ok(html.includes('content="https://sysp0.com/skills-og.png"'), `${prefix}skills: a shared link shows the plugin's own picture`);
 }
 const sitemap = readFileSync(new URL("../out/sitemap.xml", import.meta.url), "utf8");

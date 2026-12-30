@@ -105,34 +105,35 @@ const SysMeSchema = z.object({
 
 // The pages of the plugin. The part of the title between two bars stands on the orange block.
 const Skill = z.object({
-  name: z.string(), title: z.string(), about: z.string(),
+  name: z.string(), title: z.string(), about: z.string(), say: z.string(),
   says: z.array(z.string()).min(1), steps: z.array(z.string()).min(1),
   example: z.object({ ask: z.string(), reply: z.string() }), limit: z.string(),
 });
 const SkillsSchema = z.object({
   metaTitle: z.string(),
   title: z.string().regex(/^[^|]*\|[^|]+\|[^|]*$/, "mark one part with |bars|"),
-  lead: z.array(z.string()),
-  links: z.array(z.object({ label: z.string(), href: z.string().url() })),
-  story: z.object({ title: z.string(), body: z.string() }),
-  install: z.object({
-    copy: z.string(), copied: z.string(),
-    ways: z.array(z.object({ title: z.string(), text: z.string(), commands: z.array(z.string()), foot: z.string() })),
-    works: z.object({ title: z.string(), text: z.string() }),
+  lead: z.string(),
+  actions: z.object({ start: z.string(), code: z.string() }),
+  chat: z.object({
+    label: z.string(), you: z.string(), brain: z.string(),
+    days: z.array(z.object({ when: z.string(), ask: z.string(), reply: z.string() })),
+    note: z.string(), look: z.string(),
   }),
+  story: z.object({ title: z.string(), body: z.array(z.string()) }),
   list: z.object({
-    title: z.string(), intro: z.string(), startWith: z.string(),
-    groups: z.array(z.object({ name: z.string(), title: z.string(), about: z.string(), start: z.string(), skills: z.array(Skill) })),
+    title: z.string(), intro: z.string(),
+    groups: z.array(z.object({ name: z.string(), title: z.string(), skills: z.array(Skill) })),
   }),
   hear: z.object({
-    title: z.string(), body: z.array(z.string()), from: z.string(), message: z.string(), partsTitle: z.string(),
-    parts: z.array(z.object({ kind: z.string(), text: z.string() })),
+    title: z.string(), body: z.string(), from: z.string(),
+    parts: z.array(z.object({ said: z.string(), kind: z.string(), text: z.string() })),
   }),
-  privacy: z.object({ title: z.string(), body: z.array(z.string()) }),
-  page: z.object({
-    all: z.string(), says: z.string(), steps: z.string(), example: z.string(), exampleNote: z.string(), you: z.string(), brain: z.string(),
-    limit: z.string(), source: z.string(), next: z.string(),
+  start: z.object({
+    title: z.string(), intro: z.string(), copy: z.string(), copied: z.string(),
+    ways: z.array(z.object({ title: z.string(), text: z.string(), commands: z.array(z.string()), foot: z.string() })),
   }),
+  facts: z.array(z.object({ title: z.string(), body: z.string() })),
+  page: z.object({ all: z.string(), says: z.string(), steps: z.string(), limit: z.string(), source: z.string(), next: z.string() }),
 });
 
 export type Site = z.infer<typeof SiteSchema>;
@@ -146,6 +147,8 @@ const sysMes = { en: SysMeSchema.parse(sysMeEn), fa: SysMeSchema.parse(sysMeFa) 
 const skills = { en: SkillsSchema.parse(skillsEn), fa: SkillsSchema.parse(skillsFa) };
 
 export const getSite = (locale: Locale): Site => sites[locale];
+/** The plugin's repository; the example brain is the same address with -example. */
+export const REPO = "https://github.com/sysp0/ganjnameh";
 export const getSkills = (locale: Locale) => skills[locale];
 export const skillNames = skills.en.list.groups.flatMap((group) => group.skills.map((skill) => skill.name));
 

@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PathBar } from "@/components/layout/PathBar";
 import { CdLink } from "@/components/ui/CdLink";
-import { LabRow, LogRow } from "@/components/ui/Entries";
+import { LabRow, LogRow, monthName } from "@/components/ui/Entries";
 import { Shell } from "@/components/ui/Shell";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { getLab, getLog } from "@/lib/content";
@@ -58,7 +58,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
               {now && (
                 <p className="mt-10 max-w-[60ch] text-[15px] leading-7 text-muted">
-                  <strong className="font-bold text-ink">{site.ui.now}</strong> {now.text} <span className="whitespace-nowrap">({site.ui.updated} <bdi>{now.updated}</bdi>)</span>
+                  <strong className="font-bold text-ink">{site.ui.now}</strong> {now.text} <span className="whitespace-nowrap">({site.ui.updated} {monthName(now.updated, locale)})</span>
                 </p>
               )}
             </div>

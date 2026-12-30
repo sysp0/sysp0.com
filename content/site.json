@@ -36,31 +36,31 @@
     {
       "path": "/me",
       "label": "/me",
-      "description": "The person behind the system: what matters to me and why I build.",
+      "description": "Who I am once the terminal is closed, and why I keep opening it again.",
       "title": "About me"
     },
     {
       "path": "/sys/me",
       "label": "/sys/me",
-      "description": "From network tests to data and AI: what I built and learned.",
+      "description": "Five layers. Each began with a question the last one left open.",
       "title": "My system"
     },
     {
       "path": "/lab",
       "label": "/lab",
-      "description": "Things I'm building and ideas I'm trying out.",
+      "description": "Things that could still turn out either way.",
       "title": "Experiments"
     },
     {
       "path": "/log",
       "label": "/log",
-      "description": "Notes & observations: the journey, recorded.",
+      "description": "Where I got stuck, what I decided and how it ended.",
       "title": "Blog"
     },
     {
       "path": "/skills",
       "label": "/skills",
-      "description": "The second brain I built for myself. It knows what holds today, and it is open for you too.",
+      "description": "I built a second brain for myself and couldn't keep it to myself.",
       "title": "Ganjnameh"
     }
   ],
@@ -68,16 +68,15 @@
     "hero": {
       "pathLabel": "sysp0.com/",
       "title": "Start at P0.\nBuild the system.",
-      "intro": "I'm Reza. I started in network testing. Writing code for repetitive tasks led me to building systems.\n\nNow I work on data infrastructure and I'm learning AI. Here I share my journey and the things I build.",
-      "_introStatus": "draft from canvas; owner to confirm",
+      "intro": "In 2021 my job was testing routers by hand, one after another. Somewhere along the way I asked why a program wasn't doing it.\n\nI'm Reza, and I've been building answers to that question ever since: first with code, then with servers and data, and now with AI.",
       "ctas": [
         {
-          "label": "Follow my engineering journey",
+          "label": "Start from layer zero",
           "href": "/sys/me",
           "variant": "primary"
         },
         {
-          "label": "Meet Reza",
+          "label": "More about me",
           "href": "/me",
           "variant": "secondary"
         }
@@ -90,8 +89,8 @@
     },
     "map": {
       "eyebrow": "the map",
-      "title": "This site is a system.",
-      "body": "The person behind the system: /me\nMy engineering journey: /sys/me\nExperiments and ideas: /lab\nNotes along the way: /log"
+      "title": "Five doors, five stories.",
+      "body": "The person: /me\nMy engineering journey: /sys/me\nExperiments: /lab\nBlog: /log\nGanjnameh: /skills"
     },
     "layersStrip": {
       "title": "#p0 → #p4",
@@ -100,18 +99,18 @@
         "href": "/sys/me"
       },
       "eyebrow": "five layers",
-      "body": "It started with testing routers by hand. Then I wrote code to run the tests, automated its execution, and moved into data infrastructure. AI is the layer I'm learning now."
+      "body": "First I tested routers by hand. Then I wrote code that ran the tests, learned to keep it running, and ended up in data. AI is the layer I'm in the middle of now."
     },
     "lab": {
       "title": "/lab",
-      "subtitle": "where things become possible",
+      "subtitle": "Breaking things is allowed here.",
       "show": 3,
       "empty": "first experiments are still compiling",
       "linkLabel": "View experiments"
     },
     "log": {
       "title": "/log",
-      "subtitle": "the journey, recorded",
+      "subtitle": "Where I got stuck and how it ended",
       "show": 3,
       "empty": "first notes are still being written",
       "linkLabel": "Read all notes"
@@ -120,8 +119,8 @@
   "me": {
     "_status": "Written from the owner's own answers (2026-10-23), polished; owner to review. Birthplace/city and personal traits intentionally left out.",
     "pathLabel": "sysp0.com/me",
-    "title": "Build something. Leave it better.",
-    "body": "I'm Reza. Most of my free time goes to learning about computers, usually something I can use in the next thing I build. I want that curiosity to turn into work that helps someone.",
+    "title": "Build something that wasn't there before.",
+    "body": "I'm Reza. My curiosity doesn't keep office hours: most of my free time goes to computers too, usually to something I don't know yet. What I want at the end of it is for somebody's work to get easier.",
     "links": {
       "email": "syspo8@gmail.com",
       "github": "https://github.com/sysp0",
@@ -138,23 +137,23 @@
     "sections": [
       {
         "label": "who I am",
-        "text": "I don't split life into work and everything else. For me, living means building and growing, so the line between the two is thin."
+        "text": "Work and life aren't two separate rooms for me. I'm building something and learning something in both, so I never put a wall between them."
       },
       {
         "label": "what matters",
-        "text": "Creating value: something that works, helps someone, and wasn't there before."
+        "text": "That in the end there is something on the table that works, helps someone, and didn't exist yesterday."
       },
       {
         "label": "time off",
-        "text": "Honestly, most of my free time goes to learning. My curiosity is mostly about computers, so when I'm not working I'm usually picking up something I can use in the next thing I build."
+        "text": "Honestly, more of the same: learning. Usually something I can use in the next thing I build."
       },
       {
         "label": "what I'm after",
-        "text": "Becoming a better person, and finding ways to help the people and the community around me."
+        "text": "Being a better person than I was last year, and making what I know useful to the people around me."
       },
       {
         "label": "why SYSP0",
-        "text": "In networking, I started with how machines talk. Python taught me to hand repetitive work over to code. Now that I'm working with AI, there's more to learn from the ground up. P0 is my name for that starting point."
+        "text": "SYS is system and P0 is point zero. I started from zero with networking, then again with Python, and now with AI I'm back there. Zero isn't a bad place to be. Something new has grown from it every time."
       }
     ]
   },
@@ -181,12 +180,12 @@
     "body": "A layer is missing here. The rest of the system still stands."
   },
   "lab": {
-    "subtitle": "where things become possible",
-    "intro": "Experiments that aren't part of the system yet. Some will be, some will stay weird."
+    "subtitle": "Breaking things is allowed here.",
+    "intro": "Each one started with “let me see if this works”. Some settle in and join the system, and some just stay weird."
   },
   "log": {
     "subtitle": "Engineering notes",
-    "intro": "Data, automation and building systems. Experiences, decisions and lessons from the work along the way.",
+    "intro": "Every post is a story: where I got stuck, what I decided and what I took away from it.",
     "title": "Blog",
     "topics": "Areas",
     "allPosts": "All posts",
@@ -212,7 +211,7 @@
         "label": "Engineering journey"
       }
     ],
-    "emptyCategory": "No posts in this area yet.",
+    "emptyCategory": "Nothing written here yet.",
     "backToBlog": "Back to the blog",
     "tagTitle": "Tag:",
     "tagIntro": "Browse the posts connected to this tag.",
@@ -241,10 +240,10 @@
     "now": "Now:"
   },
   "meta": {
-    "description": "Reza's engineering system: backend, infrastructure, data & AI. Start at P0. Build the system.",
-    "me": "Human identity: who Reza is outside the terminal.",
-    "sysMe": "Engineering identity: network, backend, DevOps, data and AI, and what each layer changed.",
-    "lab": "Experiments that aren't part of the system yet. Some will be, some will stay weird.",
-    "skills": "Ganjnameh is a second brain in plain files on your own machine. It knows what holds today and builds the helpers you ask for. For Claude Code and Hermes."
+    "description": "I started out testing routers by hand and worked my way up, layer by layer, to data and AI. This is where I tell the story and show what I build.",
+    "me": "Who Reza is once the terminal is closed, what matters, and why this place is called SYSP0.",
+    "sysMe": "Five layers from networks to AI. Each began with a question the last one left open.",
+    "lab": "Experiments that started with “let me see if this works”. Some join the system, some just stay weird.",
+    "skills": "A second brain you talk to in Telegram or on your laptop. Whenever you ask, it tells you what is true today and why. Your notes stay on your own machine and the code is open."
   }
 }
