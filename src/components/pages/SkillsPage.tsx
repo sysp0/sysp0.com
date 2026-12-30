@@ -31,7 +31,7 @@ export function SkillsPage({ locale }: { locale: Locale }) {
           </div>
           <figure>
             <Chat turns={chat.days} you={chat.you} brain={chat.brain} label={chat.label} className="chat-live" />
-            <figcaption>{chat.note} <a href={`${REPO}-example`} className="link">{chat.look}</a></figcaption>
+            <figcaption>{chat.note} <a href={`${REPO}-example${locale === "fa" ? "/blob/main/README.fa.md" : ""}`} className="link">{chat.look}</a></figcaption>
           </figure>
         </header>
 
