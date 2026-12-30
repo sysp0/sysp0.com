@@ -1,208 +1,153 @@
 {
-  "metaTitle": "Ganjnameh: a second brain that knows what holds today",
-  "title": "A brain that knows what holds |today|.",
-  "lead": [
-    "Ganjnameh is a second brain in plain files on your own machine. Say a sentence and it lands in its place. Ask a question and the answer starts from what is true today."
-  ],
-  "links": [
-    {
-      "label": "The code on GitHub",
-      "href": "https://github.com/sysp0/ganjnameh"
-    },
-    {
-      "label": "See an example brain",
-      "href": "https://github.com/sysp0/ganjnameh-example"
-    }
-  ],
-  "story": {
-    "title": "Yesterday's note is yesterday's paper.",
-    "body": "It isn't wrong, it just belongs to yesterday. So notes stay as they were written, and every topic has a board that says where things stand now."
+  "metaTitle": "Ganjnameh: say it once, it remembers",
+  "title": "Say it once. |It remembers|.",
+  "lead": "Ganjnameh is your second brain. You talk to it in Telegram or on your laptop, and whenever you ask, it tells you what is true today and why.",
+  "actions": {
+    "start": "Set it up",
+    "code": "The code on GitHub"
   },
-  "install": {
-    "copy": "Copy",
-    "copied": "Copied",
-    "ways": [
+  "chat": {
+    "label": "Sara talking to Ganjnameh",
+    "you": "Sara",
+    "brain": "Ganjnameh",
+    "days": [
       {
-        "title": "With Claude Code",
-        "text": "Install it, open an empty folder and say “set up my brain”.",
-        "commands": [
-          "claude plugin marketplace add sysp0/ganjnameh",
-          "claude plugin install ganjnameh@ganjnameh"
-        ],
-        "foot": "For a new version, say “update my brain”"
+        "when": "November",
+        "ask": "I set the price of every bowl to 450",
+        "reply": "Noted."
       },
       {
-        "title": "With Hermes alone, in Telegram",
-        "text": "Does your bot answer already? Send it the GitHub link and ask it to install this. If you have no bot yet, these two lines build one step by step.",
-        "commands": [
-          "git clone https://github.com/sysp0/ganjnameh ~/ganjnameh",
-          "python3 ~/ganjnameh/scripts/brain.py start"
-        ],
-        "foot": "Python 3.11 or newer, on Linux and macOS"
+        "when": "Two weeks later",
+        "ask": "I did the sums and each bowl costs me 695! The price is 900 now",
+        "reply": "Changed: a bowl is 900 thousand toman."
+      },
+      {
+        "when": "Two months later",
+        "ask": "Why did I raise the price?",
+        "reply": "Because each bowl costs you 695. At 450 you lost 245 on every sale."
       }
     ],
-    "works": {
-      "title": "Works with any model",
-      "text": "14 open-source skills (MIT) for Claude Code, Hermes and Codex. No model is named in any of them."
-    }
+    "note": "Sara makes ceramic bowls. She isn't real, but her brain is.",
+    "look": "Have a look inside"
+  },
+  "story": {
+    "title": "They buried the treasure and wrote down where.",
+    "body": [
+      "In old Persian that sheet of paper was a ganjnameh. My treasure was buried too: a hundred-odd notes that held everything except today's answer.",
+      "One day my AI and I went through those notes looking for a simple agreement. The first result was out of date and the right one came fifth. I sat down to build Ganjnameh the same day.",
+      "Now every topic has a board that says only what is true today. The old notes stay underneath, like yesterday's newspapers."
+    ]
   },
   "list": {
-    "title": "Skills",
-    "intro": "In the order you reach for them. Most people start with the first one, and after that they just talk.",
-    "startWith": "Start with",
+    "title": "Just say it. The rest is its job.",
+    "intro": "It knows how to do fourteen things. Open one to see how Sara uses it.",
     "groups": [
       {
-        "name": "setup",
-        "title": "Getting started",
-        "about": "Once, and again whenever you want a new helper.",
-        "start": "Set up my brain",
-        "skills": [
-          {
-            "name": "setup-brain",
-            "title": "Setting up",
-            "about": "Turns an empty folder into your second brain and brings it into your chat.",
-            "says": [
-              "Set up my brain",
-              "Connect it to Telegram",
-              "Update my brain"
-            ],
-            "steps": [
-              "Asks four short questions: who you are, what you're working on, how to talk to you, and what never to write down.",
-              "Asks where your tasks should live: in the brain, or as issues of a private GitHub or GitLab project.",
-              "Connects to your chat if you want it there. You pick its name and its tone.",
-              "Files one real sentence and finds it again, so you can see that it works."
-            ],
-            "example": {
-              "ask": "Set up my brain",
-              "reply": "Four short questions. First: who are you, and what do you do?"
-            },
-            "limit": "Signing in to the model and the chat is yours to do. No password or token ever enters the conversation."
-          },
-          {
-            "name": "new-expert",
-            "title": "Building a helper",
-            "about": "Turns one sentence into the expert or the skill you need.",
-            "says": [
-              "I want a pricing expert",
-              "Build an agent that reviews my photos",
-              "Put the sales report together every week"
-            ],
-            "steps": [
-              "Works out what you need from your words and your notes.",
-              "Writes its card: what to read first, what to work out, where to stop.",
-              "Connects it to Claude Code, Codex and Hermes, ready to be asked."
-            ],
-            "example": {
-              "ask": "I want a pricing expert",
-              "reply": "Done. It reads what each bowl costs you first, then tells you the floor. Try it: “A discount for New Year?”"
-            },
-            "limit": "The card is yours and stays in your brain. An update never touches it."
-          }
-        ]
-      },
-      {
         "name": "keep",
-        "title": "Every day",
-        "about": "Keep things, find them, and let the brain stay honest.",
-        "start": "Keep this: …",
+        "title": "It becomes your memory",
         "skills": [
           {
             "name": "brain-capture",
-            "title": "Keeping things",
-            "about": "Puts a text, a link, a file or a voice message in its place.",
+            "title": "Keeps whatever you say",
+            "about": "A text, a link, a voice message or a file. You throw it in and it finds the right place.",
+            "say": "I bought clay for 50 a kilo",
             "says": [
               "Keep this: …",
-              "Tidy the inbox",
-              "Keep this video"
+              "Keep this video",
+              "Tidy the inbox"
             ],
             "steps": [
-              "Takes the message apart: news, tasks, ideas and dates, each on its own.",
-              "Files the note where it belongs and links it from there.",
-              "Says what this changes and updates the board of that topic."
+              "It takes your message apart: news, tasks and ideas, each on its own.",
+              "Every part goes into its own folder and gets a link from the index there.",
+              "If you changed something, the board of that topic changes too."
             ],
             "example": {
               "ask": "Keep this: we agreed on clay for 50 a kilo",
-              "reply": "Kept. The shop's board says it too: clay, 50 a kilo."
+              "reply": "Kept. The shop's board says it too: clay, 50 thousand a kilo."
             },
             "limit": "Don't send it passwords, tokens or customer data. Whatever you send may be stored."
           },
           {
             "name": "task-keeper",
-            "title": "Tasks",
-            "about": "Things to be done, apart from ideas and from what you only want to remember.",
+            "title": "Lets nothing slip",
+            "about": "It keeps your tasks with their dates and never mixes them up with ideas.",
+            "say": "I have to service the kiln by Thursday",
             "says": [
               "I have to … by Thursday",
               "What are my tasks?",
               "That one is done"
             ],
             "steps": [
-              "Tells a task from an idea: until you say yes, it's an idea.",
-              "A command turns “Thursday” into a date; the model doesn't guess.",
-              "Asks what came of it when it's done, and updates what the brain believes."
+              "Until you say yes, an idea stays an idea.",
+              "A command turns a Persian day name into a date, so the model has nothing to guess.",
+              "When a task is done it asks how it ended, and writes down what changed."
             ],
             "example": {
               "ask": "I have to service the kiln by Thursday",
               "reply": "Noted: service the kiln, by Thursday 31 December."
             },
-            "limit": "Personal tasks never leave your brain, even when your work tasks live on GitHub."
+            "limit": "Your personal tasks stay on your own machine, even if your work tasks live on GitHub."
           },
           {
             "name": "fact-keeper",
-            "title": "Facts about you",
-            "about": "What is true about you, with its source and how long it holds.",
+            "title": "Knows who you are",
+            "about": "What you say about yourself stays with it, along with when you said it and how long it holds.",
+            "say": "Remember that I don't work on Fridays",
             "says": [
               "Remember that I …",
               "That's no longer so",
               "What do you know about me?"
             ],
             "steps": [
-              "Keeps each one with its source and date.",
-              "Gives passing things a lifetime: “these days” holds for two weeks.",
-              "Asks once, when the time is up, whether it is still true."
+              "It writes your own words down and puts the date beside them.",
+              "Say “these days” and it knows this is temporary: it counts on it for two weeks.",
+              "When the time is up, it asks once whether that is still so."
             ],
             "example": {
               "ask": "Remember that I don't work on Fridays",
               "reply": "I will. I won't suggest anything for a Friday again."
             },
-            "limit": "It never puts its own guess in place of your word."
+            "limit": "It never writes its own guess in place of your word."
           },
           {
             "name": "goal-keeper",
-            "title": "Goals",
-            "about": "Your goals, and which work is closest to them.",
+            "title": "Tells you where to put your time",
+            "about": "With ten things on your desk, it shows which one is closest to your goal.",
+            "say": "What should I spend this week on?",
             "says": [
               "I have a goal",
               "What should I spend this week on?",
               "Does this serve my goal?"
             ],
             "steps": [
-              "Asks four things: what, why, how you'll know, and by when.",
-              "Ties every project and everything you learn to its goal.",
-              "Says what is closest right now, and why."
+              "It asks four things: what you want, why, by when, and how you'll know you got there.",
+              "It ties every project and everything you learn to one of your goals.",
+              "When you're stuck, it says which task comes first and why."
             ],
             "example": {
               "ask": "What should I spend this week on?",
               "reply": "Working out your prices. It's closest to your first goal: 30 bowls a month, at a profit."
             },
-            "limit": "The choice stays yours. It only shows you the map."
+            "limit": "It shows you the map. You choose the way."
           },
           {
             "name": "librarian",
-            "title": "The librarian",
-            "about": "Once a week it looks for things that may no longer be true.",
+            "title": "Finds what went out of date",
+            "about": "Once a week it goes through your notes and pulls out whatever no longer holds.",
+            "say": "What has gone stale?",
             "says": [
               "Weekly review",
               "What has gone stale?",
               "Where did that end up?"
             ],
             "steps": [
-              "Finds lines that say “now” although their time is up.",
-              "Settles whatever newer notes already answer.",
-              "Asks about the rest in one short message, seven questions at most."
+              "It looks for lines that say “now” although their now has passed.",
+              "Whatever newer notes already answer, it settles by itself.",
+              "The rest comes to you in one short message, seven questions at most."
             ],
             "example": {
               "ask": "The kiln isn't 300 any more, it's 350",
-              "reply": "Changed: 350 for each firing. Shall I work out the price of a bowl again?"
+              "reply": "Changed: 350 thousand for each firing. Shall I work out the price of a bowl again?"
             },
             "limit": "Nothing is deleted. The old line moves to the history."
           }
@@ -210,63 +155,64 @@
       },
       {
         "name": "learn",
-        "title": "Learning",
-        "about": "From your own work, not from a general course.",
-        "start": "Ask the business expert …",
+        "title": "It thinks along with you",
         "skills": [
           {
             "name": "experts",
-            "title": "Experts",
-            "about": "A business colleague and a senior engineer who read your notes before they answer.",
+            "title": "Gives advice like a seasoned colleague",
+            "about": "Two come ready: one for business and one for engineering, the senior. Both read your notes before they answer.",
+            "say": "Should I give 20% off for New Year?",
             "says": [
               "Ask the business expert",
               "What would the senior say?",
               "What does runway mean?"
             ],
             "steps": [
-              "Reads your goals and your notes first.",
-              "Works out every number with a command, not from memory.",
-              "Teaches or advises, and says how sure it is."
+              "It reads your goals and notes first and speaks second.",
+              "It really does the sums. No number comes from memory.",
+              "It says what it thinks and how sure it is."
             ],
             "example": {
               "ask": "Should I give 20% off for New Year?",
-              "reply": "That makes 720, only 25 above your floor. Give ten: 810."
+              "reply": "That makes 720, only 25 above your floor. Give ten percent: 810."
             },
             "limit": "It advises. You decide."
           },
           {
             "name": "product-scenario-explainer",
-            "title": "From zero",
-            "about": "One concept, with a story and a question to practise on.",
+            "title": "Teaches from zero, with a story",
+            "about": "It tells a short story about one idea and ends with a question, so you can see whether you got it.",
+            "say": "What is a margin?",
             "says": [
               "Start from zero",
               "I don't get it",
               "Teach me business"
             ],
             "steps": [
-              "Starts where you say you are.",
-              "Tells a short story in which the problem shows itself.",
-              "Changes one thing and asks what happens now."
+              "It asks how far you've got and starts right there.",
+              "It tells a story and the problem shows up halfway through.",
+              "It changes one thing in the story and asks what happens now."
             ],
             "example": {
               "ask": "What is a margin?",
-              "reply": "You sell a bowl for 900 and it costs you 695. The 205 between them is the margin. Now take 20% off the price: what's left?"
+              "reply": "You sell a bowl for 900 and it costs you 695. That leaves 205, about 23 percent of the price, and that's your margin. Now take 20% off the price: what's left?"
             },
-            "limit": "One new idea at a time."
+            "limit": "One new thing at a time."
           },
           {
             "name": "mentor-log",
-            "title": "What people taught you",
-            "about": "What you learned from someone, and what to ask them next.",
+            "title": "Reminds you what your mentor said",
+            "about": "When somebody teaches you something, it keeps their exact words and tells you what to ask next time.",
+            "say": "Mina said never go below the floor",
             "says": [
               "I learned this from Mina …",
               "Mina said …",
               "What have I learned from Mina?"
             ],
             "steps": [
-              "Keeps their own words untouched.",
-              "Sorts out the lesson, the next question and the promises.",
-              "Puts the promises on your task list, with a date."
+              "It writes their words down the way they said them.",
+              "It separates the lesson from the questions and the promises you made.",
+              "Your promises go on your task list, with a date."
             ],
             "example": {
               "ask": "I talked to Mina. She said never go below the floor. I promised her the price list by Friday",
@@ -276,81 +222,132 @@
           },
           {
             "name": "decision-card",
-            "title": "Decision cards",
-            "about": "One design question a day, in your own words.",
+            "title": "Practises decisions with you",
+            "about": "One question a day, taken from that day's work. You answer first.",
+            "say": "What's today's question?",
             "says": [
               "What's today's question?",
               "Make a decision card"
             ],
             "steps": [
-              "Takes a question from what you're working on today.",
-              "Hears your answer first.",
-              "Keeps the decision on a four-line card you can come back to."
+              "It takes a question out of what you're working on today.",
+              "It waits until you say which one, and why.",
+              "Your decision goes on a four-line card you can come back to."
             ],
             "example": {
               "ask": "What's today's question?",
               "reply": "Keep the orders in a notebook or in a table? Tell me first which one, and why."
             },
-            "limit": "It won't give its answer before yours."
+            "limit": "It won't give its own answer before yours."
           },
           {
             "name": "product-research-log",
-            "title": "Research with a trail",
-            "about": "One question, its evidence and the whole path of the search.",
+            "title": "Does the research and keeps the trail",
+            "about": "It goes after the answer and writes down where it found it, so you won't have to search again tomorrow.",
+            "say": "Find out why the turquoise glaze cracks",
             "says": [
               "Find out whether …",
               "Go on with that research"
             ],
             "steps": [
-              "Picks one question and says what would answer it.",
-              "Goes to the original source first.",
-              "Writes down every search, also the ones that led nowhere."
+              "First it settles what exactly it is looking for.",
+              "It starts at the original source and gets to second-hand ones later.",
+              "It writes down the whole way, dead ends included."
             ],
             "example": {
               "ask": "Find out why the turquoise glaze cracks",
-              "reply": "The sources point at the temperature. Next step: three test bowls at 1020 degrees."
+              "reply": "The sources blame the temperature. Next step: three test bowls at 1020 degrees."
             },
             "limit": "It keeps what it saw apart from what it guesses."
           }
         ]
       },
       {
+        "name": "setup",
+        "title": "It grows to fit you",
+        "skills": [
+          {
+            "name": "setup-brain",
+            "title": "Starts with four questions",
+            "about": "You give it an empty folder and get back a second brain that answers you in Telegram too.",
+            "say": "Set up my brain",
+            "says": [
+              "Set up my brain",
+              "Connect it to Telegram",
+              "Update my brain"
+            ],
+            "steps": [
+              "It asks four things: who you are, what you're working on, how to talk to you, and what never to write down.",
+              "Your task list goes where you want it: in that same folder, or in a private GitHub or GitLab project.",
+              "It connects to Telegram if you want it there. You pick its name and its tone.",
+              "It files one real sentence and finds it again, so you see for yourself that it works."
+            ],
+            "example": {
+              "ask": "Set up my brain",
+              "reply": "Four short questions. First: who are you, and what do you do?"
+            },
+            "limit": "Signing in to your AI account and to Telegram is yours to do. It never asks for a password or a token in the chat."
+          },
+          {
+            "name": "new-expert",
+            "title": "Builds the expert you need",
+            "about": "Say in one sentence what you need help with. It makes the right person for it.",
+            "say": "I want a pricing expert",
+            "says": [
+              "I want a pricing expert",
+              "Build an agent that reviews my photos",
+              "Put the sales report together every week"
+            ],
+            "steps": [
+              "It works out what you're missing from your words and your notes.",
+              "It writes a card: what to read first, what to work out, and when to say “I don't know”.",
+              "It connects the expert on the spot, ready for your first question."
+            ],
+            "example": {
+              "ask": "I want a pricing expert",
+              "reply": "Done. It reads what each bowl costs you first, then tells you the floor. Try it: “A discount for New Year?”"
+            },
+            "limit": "The card is yours and stays in your brain. A new version of Ganjnameh never touches it."
+          }
+        ]
+      },
+      {
         "name": "share",
-        "title": "Sharing",
-        "about": "When you have something to say.",
-        "start": "Make this idea a post",
+        "title": "It carries your voice",
         "skills": [
           {
             "name": "linkedin-post",
-            "title": "A LinkedIn post",
-            "about": "From an idea to a post that has its sources.",
+            "title": "Turns your idea into a LinkedIn post",
+            "about": "It starts from one rough sentence and ends with a post that has a source for every claim.",
+            "say": "I want to write about pricing handmade things",
             "says": [
               "Make this idea a post",
               "Look over this draft"
             ],
             "steps": [
-              "Turns the idea into one claim for one kind of reader.",
-              "Finds a first-hand source for every claim.",
-              "Writes in your voice and keeps every version."
+              "It turns the idea into one clear point for one kind of reader.",
+              "It goes after a first-hand source for every claim.",
+              "It writes in your voice and keeps the earlier versions."
             ],
             "example": {
               "ask": "I want to write about pricing handmade things",
               "reply": "In one sentence: whoever leaves out their own wage gives the customer a present. Is that it?"
             },
-            "limit": "Publishing is up to you."
+            "limit": "You press the publish button."
           },
           {
             "name": "linkedin-review",
-            "title": "After it's out",
-            "about": "From comments and numbers to the lesson for the next one.",
+            "title": "Tells you what landed",
+            "about": "It reads the numbers and the comments and takes one lesson into the next post.",
+            "say": "How did my post do?",
             "says": [
               "How did my post do?",
               "Draft replies to these comments"
             ],
             "steps": [
-              "Puts the numbers beside the post after a day and after a week.",
-              "Drafts replies in your voice.",
-              "Takes one lesson into the next post."
+              "It writes the numbers beside the post after a day and again after a week.",
+              "It suggests replies to the comments in your voice.",
+              "It takes one lesson into the next post."
             ],
             "example": {
               "ask": "How did my post do?",
@@ -363,45 +360,68 @@
     ]
   },
   "hear": {
-    "title": "The model only has to understand you.",
-    "body": [
-      "The rest is up to commands: days, sums and where a file goes. That's why Ganjnameh isn't tied to any model. In our own exam a small, cheap one got nineteen of twenty.",
-      "The exam comes with it: real messages in Persian, to try any model on."
-    ],
+    "title": "Say it messy. It keeps it tidy.",
+    "body": "Send a voice message in the middle of work and carry on. Every part of it goes where it belongs.",
     "from": "A voice message from Sara",
-    "message": "The kiln broke, so those 12 bowls have to wait two weeks. Clay went up too, 60 a kilo. Maybe I'll make mugs after New Year.",
-    "partsTitle": "Before the model does anything",
     "parts": [
       {
+        "said": "The kiln broke, so those 12 bowls have to wait two weeks.",
         "kind": "A task that moved",
-        "text": "12 bowls, now by Tuesday 12 January"
+        "text": "Fire 12 bowls, Tuesday 12 January"
       },
       {
-        "kind": "Something changed",
-        "text": "Clay, 60 a kilo"
+        "said": "Clay went up too, 60 a kilo.",
+        "kind": "A price that changed",
+        "text": "Clay, 60 thousand a kilo"
       },
       {
-        "kind": "An idea",
+        "said": "Maybe I'll make mugs after New Year.",
+        "kind": "An idea for later",
         "text": "Mugs, after New Year"
       }
     ]
   },
-  "privacy": {
-    "title": "Where your notes live",
-    "body": [
-      "On your own machine, in Markdown files that Obsidian opens too. There is no server and no account.",
-      "To be plain about one thing: whatever an AI reads goes to the company that runs it, like anything else you type to it. With a local model, nothing leaves. Don't send it passwords either: they may be stored."
+  "start": {
+    "title": "Set it up.",
+    "intro": "One of these two is enough. You can talk to it in English; the pages it writes are in Persian for now.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "ways": [
+      {
+        "title": "In Telegram",
+        "text": "Hermes is the program that brings an AI into Telegram. Have a bot already? Send it the GitHub link of Ganjnameh and tell it to install that. If you don't, run these two lines in a terminal and build one step by step.",
+        "commands": [
+          "git clone https://github.com/sysp0/ganjnameh ~/ganjnameh",
+          "python3 ~/ganjnameh/scripts/brain.py start"
+        ],
+        "foot": "Needs Python 3.11 or newer. Tested on Linux; macOS should work too."
+      },
+      {
+        "title": "On your laptop",
+        "text": "Do you use Claude Code? Run these two lines in a terminal, open an empty folder and say “Set up my brain”.",
+        "commands": [
+          "claude plugin marketplace add sysp0/ganjnameh",
+          "claude plugin install ganjnameh@ganjnameh"
+        ],
+        "foot": "When you want the newest version, say “Update my brain”."
+      }
     ]
   },
+  "facts": [
+    {
+      "title": "Your notes stay with you.",
+      "body": "They are plain files on your own machine. To be plain about one thing: whatever an AI reads also reaches the company behind that AI, so don't send it passwords."
+    },
+    {
+      "title": "It works with any model, cheap ones included.",
+      "body": "The model only has to understand you. Ganjnameh does the dates and the sums itself. In its exam of everyday Persian messages, a small model got all but one right."
+    }
+  ],
   "page": {
-    "all": "All skills",
-    "says": "When you say",
-    "steps": "This happens",
-    "example": "An example",
-    "exampleNote": "Sara isn't real. She sells ceramic bowls, and the example brain is hers.",
-    "you": "Sara",
-    "brain": "Brain",
-    "limit": "Where it stops",
+    "all": "Everything it can do",
+    "says": "What to say",
+    "steps": "What happens next",
+    "limit": "One thing to know",
     "source": "Its full text on GitHub",
     "next": "Next"
   }

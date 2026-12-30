@@ -53,7 +53,7 @@ sysp0.com/                 Home: «Start at P0. Build the system.»
 پیشنهاد اولیه، تا محتوا و لحن مشخص شود: PathBar + تیتر انسانی، متن معرفی کوتاه و گرم، بخش «outside the terminal» (علاقه‌ها)، و لینک‌های تماس (ایمیل، GitHub، LinkedIn، Telegram، Instagram). همه‌ی محتوایش `TODO` است.
 
 ### `/lab` و `/lab/[slug]`
-- لیست: تیتر `/lab`، زیرتیتر «where things become possible»، ردیف‌ها با `title` (mono)، `summary` و بج `status` (`prototype` · `alive` · `weird idea` · …). فیلتر بر اساس status.
+- لیست: تیتر `/lab`، زیرتیتر «where things become possible»، ردیف‌ها با `title` (mono)، `summary` (در صفحهٔ فارسی `summaryFa`) و بج `status` (`prototype` · `alive` · `weird idea` · …). فیلتر بر اساس status.
 - جزئیات: PathBar `sysp0.com/lab/<slug>`، status، tags، تاریخ، بدنه‌ی MDX، لینک repo/demo اختیاری.
 
 ### `/log` و `/log/[slug]`
@@ -74,7 +74,7 @@ sysp0.com/                 Home: «Start at P0. Build the system.»
 |---|---|---|
 | `site` | `content/site.json` | brand، nav، home، me، footer، notFound |
 | `sysMe` | `content/sys-me.json` | pathLabel، title، intro، `layers[]` {id, tag, name, stack[], learnedAt, whatChanged, learned[], badge}، ghost |
-| `lab` | `content/lab/*.mdx` | frontmatter: title, summary, status, date, tags[], repo?, demo?, placeholder? + بدنه |
+| `lab` | `content/lab/*.mdx` | frontmatter: title, summary, summaryFa, status, date, tags[], repo?, demo?, placeholder? + بدنه |
 | `log` | `blog/blog/*.md` و `blog/i18n/fa/docusaurus-plugin-content-blog/*.md` | frontmatter: slug, title, date, category (data/infrastructure/ai/career), tags[], description?, draft? + بدنه |
 | `brand` | `content/brand.json` | رنگ‌ها، فونت‌ها، radii، SVG لوگو |
 

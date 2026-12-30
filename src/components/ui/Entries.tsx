@@ -3,12 +3,10 @@ import { SiteLink as Link } from "@/components/ui/SiteLink";
 import type { LabEntry, LogEntry } from "@/lib/content";
 import { localePath, type Locale } from "@/lib/i18n";
 
-// Lab entries are English only; log entries use the selected language.
+// Lab entries are English with a Persian summary; log entries use the selected language.
 export function EnTag() {
   return <span className="rounded-md bg-line px-1.5 py-0.5 font-mono text-[11px] text-muted">EN</span>;
 }
-
-const island = (locale: Locale) => (locale === "fa" ? ({ dir: "ltr", lang: "en" } as const) : {});
 
 export function Sample() {
   return <span className="rounded-md bg-line px-2 py-0.5 font-mono text-[11px] text-muted uppercase">sample</span>;
@@ -35,12 +33,12 @@ function LabBadges({ entry, locale }: { entry: LabEntry; locale: Locale }) {
 /** One line in the home page's /lab card. */
 export function LabRow({ entry, locale = "en" }: { entry: LabEntry; locale?: Locale }) {
   return (
-    <li {...island(locale)}>
+    <li>
       <Link href={`/lab/${entry.slug}`} className="entry-row group">
         <BlockGlyph name={entry.slug} className="entry-glyph" />
         <span className="min-w-0 flex-1">
           <span className="block font-mono font-bold wrap-anywhere text-carbon group-hover:text-orange-ink">{entry.title}</span>
-          <span className="block text-[15px] leading-6 text-muted">{entry.summary}</span>
+          <span className="block text-[15px] leading-6 text-muted">{locale === "fa" ? entry.summaryFa : entry.summary}</span>
         </span>
         <span className="hidden sm:block"><LabBadges entry={entry} locale={locale} /></span>
       </Link>
@@ -51,7 +49,7 @@ export function LabRow({ entry, locale = "en" }: { entry: LabEntry; locale?: Loc
 /** One experiment on the /lab page. */
 export function LabCard({ entry, locale = "en" }: { entry: LabEntry; locale?: Locale }) {
   return (
-    <li data-reveal {...island(locale)}>
+    <li data-reveal>
       <Link href={`/lab/${entry.slug}`} className="lab-card group">
         <span className="lab-card-art"><BlockGlyph name={entry.slug} /></span>
         <span className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
@@ -59,7 +57,7 @@ export function LabCard({ entry, locale = "en" }: { entry: LabEntry; locale?: Lo
             <span className="min-w-0 font-mono text-lg font-bold wrap-anywhere text-carbon group-hover:text-orange-ink">{entry.title}</span>
             <LabBadges entry={entry} locale={locale} />
           </span>
-          <span className="text-base leading-7 text-muted">{entry.summary}</span>
+          <span className="text-base leading-7 text-muted">{locale === "fa" ? entry.summaryFa : entry.summary}</span>
           <span className="mt-auto flex flex-wrap gap-2 pt-3">
             {entry.tags.map((tag) => <span key={tag} className="chip">{tag}</span>)}
           </span>
@@ -75,6 +73,12 @@ export function EntryDate({ date, locale }: { date: string; locale: Locale }) {
       {new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`))}
     </time>
   );
+}
+
+/** "2026-10" as a month with a name: October 2026, or its Persian month. Together, the Persian ones come out as «۱۴۰۵ مهر». */
+export function monthName(month: string, locale: Locale) {
+  const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en", { ...options, timeZone: "UTC" }).format(new Date(`${month}-15T00:00:00Z`));
+  return `${part({ month: "long" })} ${part({ year: "numeric" })}`;
 }
 
 /** A post in the home page's /log card. The newest one shows its cover. */

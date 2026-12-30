@@ -12,6 +12,7 @@ const SHOW_PLACEHOLDERS = process.env.NODE_ENV !== "production";
 const LabSchema = z.object({
   title: z.string(),
   summary: z.string(),
+  summaryFa: z.string(),
   status: z.string(),
   date: z.preprocess((value) => value instanceof Date ? value.toISOString().slice(0, 10) : value, z.string()),
   tags: z.array(z.string()).default([]),

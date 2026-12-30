@@ -1,7 +1,7 @@
 {
   "pathLabel": "sysp0.com/sys/me",
-  "title": "Engineering identity",
-  "intro": "My path started in network QC. Repeating tests led me to Python; building the test platform took me into backend and DevOps. Then came data infrastructure. Now I’m learning to build AI on those foundations. These five layers trace what I built and what I learned along the way.",
+  "title": "Every layer began with a question.",
+  "intro": "Everything I've built has put a new question in front of me. These five layers are those questions in order, with what I built, who it helped and what I learned.",
   "layers": [
     {
       "id": "p0",
@@ -10,7 +10,7 @@
       "period": "2021",
       "where": "Zharf Pouyan Toos",
       "role": "Network intern, QC",
-      "whatChanged": "I learned how machines actually talk to each other, before I ever wrote the software on top.",
+      "whatChanged": "I tested routers and switches by hand and learned how machines talk to each other. That's where the first question came from: why doesn't this test run itself?",
       "built": [
         "Researched static-routing scenarios so the QC team could test the company's own routers and switches.",
         "Ran functional and quality tests on networking products before release.",
@@ -38,7 +38,7 @@
       "period": "2022 – 2023",
       "where": "Zharf Pouyan Toos",
       "role": "Python developer",
-      "whatChanged": "I stopped running tests and started building the system that runs them.",
+      "whatChanged": "I wrote the test so it could run itself. From then on I wasn't running tests any more. I was building the system that runs them.",
       "built": [
         "Custom Python packages that automated the QC team's daily work.",
         "The backend of a web platform for running automated tests, with Django and Django REST Framework.",
@@ -70,7 +70,7 @@
       "period": "2023 – 2025",
       "where": "Zharf Pouyan Toos",
       "role": "Developer who ships his own systems",
-      "whatChanged": "I learned DevOps as a developer: if I build it, I should be able to ship it, run it and fix it.",
+      "whatChanged": "Writing it was half the job. The other half was getting it up, keeping it up, and fixing it myself when it broke.",
       "built": [
         "CI/CD pipelines in GitLab and Jenkins for Dev, Staging and Prod.",
         "Parallel Jenkins pipelines so network tests run concurrently instead of one after another.",
@@ -104,7 +104,7 @@
       "period": "2025 – 2026",
       "where": "utravs, BI team",
       "role": "Data engineer",
-      "whatChanged": "I stopped seeing data as tables and started seeing it as a system.",
+      "whatChanged": "I wanted to know what the data inside those systems was saying. It turned out the data needed a system of its own.",
       "built": [
         "Designed and implemented the company's Modern Data Stack from scratch.",
         "Moved the stack from ETL to ELT: land raw data first, then model and test it in the warehouse with dbt.",
@@ -212,7 +212,7 @@
       "period": "2026 – now",
       "where": "utravs",
       "role": "Learning",
-      "whatChanged": "Now I'm learning to put intelligence on top of the data system.",
+      "whatChanged": "The data is in place, so here's the new question: what can a system do once it understands what it reads? I'm still in the middle of answering that.",
       "built": [
         "Support Intelligence Pipeline: tickets and Jira conversations from SQL Server, modeled with dbt, then enriched by LLMs in layers (category, priority, resolution, agent quality). Runs every 30 minutes on Airflow.",
         "Hotel review analysis: a two-stage LLM pipeline (each review, then each hotel) that feeds pros and cons summaries into a hotel location and routing API built with FastAPI and PostgreSQL."
