@@ -82,9 +82,10 @@ export function HomePage({ locale }: { locale: Locale }) {
                 {layers.map((layer) => (
                   <li key={layer.id}>
                     <SiteLink href={`${to("/sys/me")}#${layer.id}`}>
-                      <strong><bdi>{layer.tag}</bdi> {layer.name}</strong>
+                      <bdi>{layer.tag}</bdi>
+                      <strong>{layer.name}</strong>
                       <span>{marked(layer.whatChanged)}</span>
-                      <bdi>{layer.period}</bdi>
+                      <small><bdi>{layer.period}</bdi></small>
                     </SiteLink>
                   </li>
                 ))}

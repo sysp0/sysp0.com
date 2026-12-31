@@ -131,6 +131,9 @@ pre .inline-code { background: none; padding: 0; color: inherit; font-size: inhe
 .layer-stack li a::before { content: ""; align-self: center; height: 1px; background: currentColor; opacity: 0.4; transition: opacity 180ms ease; }
 .stack-name { display: flex; align-items: baseline; column-gap: 8px; font-size: 14px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .stack-name bdi { color: var(--color-orange-ink); font-family: var(--font-mono); }
+/* On a Persian page the tags stand in a column of their own, to the left of the names. */
+html[dir="rtl"] .home-hero .stack-name { display: grid; grid-template-columns: 6.1em auto; justify-content: start; }
+html[dir="rtl"] .home-hero .stack-name bdi { grid-area: 1 / 2; }
 .stack-period { display: none; }
 /* The smallest phones have room for the name only. */
 @media (max-width: 359px) { .stack-name bdi { display: none; } }
@@ -198,20 +201,23 @@ html[dir="rtl"] .map-head p { grid-column: 1 / -1; }
 /* The stack seen from the front: P0 comes first in the list and lies at the bottom. */
 .map-card > .map-strata { display: flex; flex: 1; flex-direction: column-reverse; gap: 6px; margin-top: auto; }
 .map-strata li { flex: 1; }
-.map-strata a { display: grid; height: 100%; min-height: 68px; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: baseline; gap: 2px 20px; border-radius: 18px; background: var(--layer); padding: 12px 18px; color: white; transition: background-color 200ms ease; }
+.map-strata a { display: grid; height: 100%; min-height: 68px; grid-template: "tag name year" "text text text" / auto minmax(0, 1fr) auto; align-content: center; align-items: baseline; gap: 2px 10px; border-radius: 18px; background: var(--layer); padding: 12px 18px; color: white; transition: background-color 200ms ease; }
 .map-strata li:nth-child(1) { --layer: var(--color-orange); --lit: var(--color-orange-hover); }
 .map-strata li:nth-child(2) { --layer: #232382; --lit: #33339f; }
 .map-strata li:nth-child(3) { --layer: #2a2a8c; --lit: #3a3aa9; }
 .map-strata li:nth-child(4) { --layer: #313197; --lit: #4141b3; }
 .map-strata li:nth-child(5) { --layer: #3939a2; --lit: #4343b0; }
 .map-strata li:nth-child(1) a { color: var(--color-ink); }
-.map-strata strong { display: flex; align-items: baseline; column-gap: 9px; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
-.map-strata strong bdi { font-family: var(--font-mono); }
-.map-strata span { grid-column: 1 / -1; font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+/* The tag is English, so on a Persian page it goes to the left, like the path above it. */
+html[dir="rtl"] .map-strata a { grid-template: "name year tag" "text text text" / minmax(0, 1fr) auto auto; column-gap: 14px; }
+.map-strata :is(a > bdi, strong) { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
+.map-strata a > bdi { grid-area: tag; font-family: var(--font-mono); }
+.map-strata strong { grid-area: name; }
+.map-strata span { grid-area: text; font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
 /* Never on Persian: a first letter on its own loses its join to the next one. */
 html[lang="en"] .map-strata span::first-letter { text-transform: uppercase; }
-.map-strata a > bdi { grid-column: 2; grid-row: 1; color: var(--color-on-carbon-soft); font-size: 0.9375rem; line-height: 1.5; }
-.map-strata li:nth-child(1) a > bdi { color: inherit; }
+.map-strata small { grid-area: year; color: var(--color-on-carbon-soft); font-size: 0.9375rem; line-height: 1.5; }
+.map-strata li:nth-child(1) small { color: inherit; }
 html[lang="fa"] .map-strata span { line-height: 1.8; }
 
 .map-skills { background: var(--color-chip); box-shadow: none; }
@@ -250,10 +256,9 @@ html[lang="fa"] .map-strata span { line-height: 1.8; }
   .entry-glyph { width: 92px; }
 }
 @media (min-width: 1100px) {
-  .map-strata a { grid-template-columns: 176px minmax(0, 1fr) auto; padding-inline: 24px; }
-  .map-strata span { grid-column: auto; }
-  .map-strata a > bdi { grid-column: 3; }
-  .map-strata strong { font-size: 1.1875rem; }
+  .map-strata a { grid-template: "tag name text year" / auto 122px minmax(0, 1fr) auto; padding-inline: 24px; }
+  html[dir="rtl"] .map-strata a { grid-template: "name text year tag" / 160px minmax(0, 1fr) auto auto; column-gap: 20px; }
+  .map-strata :is(a > bdi, strong) { font-size: 1.1875rem; }
   .map-strata span { font-size: 1.125rem; }
 }
 
@@ -515,8 +520,9 @@ html[lang="fa"] .hear-voice blockquote { line-height: 2.25; }
 .chapters { display: grid; gap: 88px; }
 .chapter { min-width: 0; }
 .chapter-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 20px; }
-.chapter-head h2 { color: var(--color-carbon); font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.4; }
+.chapter-head h2 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.36em; color: var(--color-carbon); font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.4; }
 .chapter-head h2 bdi { color: var(--color-orange-ink); font-family: var(--font-mono); font-size: 0.86em; }
+html[dir="rtl"] .chapter-head h2 bdi { order: 1; }
 .chapter-head p { color: var(--color-muted); font-size: 1rem; line-height: 1.6; }
 .where { display: flex; grid-column: 1 / -1; align-items: center; gap: 14px; }
 .where img { width: auto; height: 50px; }
