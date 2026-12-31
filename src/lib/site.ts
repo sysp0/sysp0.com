@@ -15,11 +15,13 @@ const Cta = z.object({
 
 const Section = z.object({ title: z.string(), subtitle: z.string(), linkLabel: z.string(), show: z.number(), empty: z.string() });
 
+/** A text with one part between two bars: that part stands on the orange block. */
+const OneMarked = z.string().regex(/^[^|]*\|[^|]+\|[^|]*$/, "mark one part with |bars|");
+
 // One schema for both languages: a key missing from content/fa/*.json breaks the build.
 const SiteSchema = z.object({
   nav: z.array(z.object({ path: z.string(), label: z.string(), title: z.string(), description: z.string() })),
   ui: z.object({
-    whatChanged: z.string(),
     built: z.string(),
     forTheTeam: z.string(),
     forMe: z.string(),
@@ -54,7 +56,7 @@ const SiteSchema = z.object({
     photo: z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() }),
     sections: z.array(z.object({ label: z.string(), text: z.string() })),
   }),
-  lab: z.object({ subtitle: z.string(), intro: z.string() }),
+  lab: z.object({ subtitle: z.string(), intro: z.string(), code: z.string(), demo: z.string(), status: z.record(z.string(), z.string()) }),
   log: z.object({
     title: z.string(), subtitle: z.string(), intro: z.string(), topics: z.string(),
     allPosts: z.string(), latest: z.string(), articles: z.string(), minuteRead: z.string(), readPost: z.string(),
@@ -77,17 +79,22 @@ const Architecture = z.object({
   title: z.string(),
   intro: z.string(),
   stages: z.array(z.object({ name: z.string(), description: z.string(), items: z.array(z.string()) })),
-  crossCutting: z.array(z.string()),
+  crossCutting: z.object({ description: z.string(), items: z.array(z.string()) }),
 });
+
+const CompanyId = z.enum(["zharf-pouyan", "utravs"]);
 
 const Layer = z.object({
   id: z.string(),
   tag: z.string(),
   name: z.string(),
+  /** The name again, for somebody who has never heard it. */
+  plain: z.string(),
   period: z.string(),
-  where: z.string(),
+  company: CompanyId,
+  team: z.string().optional(),
   role: z.string(),
-  whatChanged: z.string(),
+  whatChanged: OneMarked,
   built: z.array(z.string()),
   forTheTeam: z.array(z.string()),
   forMe: z.array(z.string()),
@@ -99,11 +106,12 @@ const Layer = z.object({
 const SysMeSchema = z.object({
   title: z.string(),
   intro: z.string(),
+  companies: z.record(CompanyId, z.object({ name: z.string(), about: z.string() })),
   layers: z.array(Layer),
   ghost: z.object({ tag: z.string(), name: z.string(), text: z.string() }),
 });
 
-// The pages of the plugin. The part of the title between two bars stands on the orange block.
+// The pages of the plugin.
 const Skill = z.object({
   name: z.string(), title: z.string(), about: z.string(), say: z.string(),
   says: z.array(z.string()).min(1), steps: z.array(z.string()).min(1),
@@ -111,7 +119,7 @@ const Skill = z.object({
 });
 const SkillsSchema = z.object({
   metaTitle: z.string(),
-  title: z.string().regex(/^[^|]*\|[^|]+\|[^|]*$/, "mark one part with |bars|"),
+  title: OneMarked,
   lead: z.string(),
   actions: z.object({ start: z.string(), code: z.string() }),
   chat: z.object({

@@ -19,12 +19,19 @@ const SHAPES: Record<string, { rows: [string, string, string]; falling?: { x: nu
   "product-research-log": { rows: ["d10", "010", "011"] }, // a trail of stones to the find
   "linkedin-post": { rows: ["0e0", "000", "111"] }, // somebody speaks, others listen
   "linkedin-review": { rows: ["000", "000", "24e"] }, // bars
+  // The stages of the data platform on /sys/me.
+  "stage-0": { rows: ["203", "010", "30b"] }, // everywhere, each at its own height
+  "stage-1": { rows: ["222", "202", "222"], falling: { x: 1, y: 1, from: 3.1 } }, // it comes in
+  "stage-2": { rows: ["000", "33c", "000"] }, // one line, in order
+  "stage-3": { rows: ["531", "531", "53a"] }, // sorted
+  "stage-4": { rows: ["555", "555", "55e"] }, // kept
+  "stage-5": { rows: ["000", "000", "24e"] }, // read
 };
 const GROUND = 0.14;
 const STEP = 0.42;
 
-/** The icon of one skill on a tile in the colour of its group. */
-export function SkillGlyph({ name, group, className = "" }: { name: string; group: string; className?: string }) {
+/** The icon of one skill, or of one stage of the data platform, on a tile in the colour of its group. */
+export function BlockTile({ name, group, className = "" }: { name: string; group: string; className?: string }) {
   const { rows, falling } = SHAPES[name];
   const cells = rows.flatMap((row, y) => Array.from(row, (mark, x) => {
     const accent = /[a-z]/.test(mark);
@@ -49,3 +56,5 @@ export function SkillGlyph({ name, group, className = "" }: { name: string; grou
     </span>
   );
 }
+
+export const SkillGlyph = BlockTile;

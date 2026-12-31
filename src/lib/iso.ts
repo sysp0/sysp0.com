@@ -34,6 +34,8 @@ export function slab(width: number, radius: number, thickness: number, depth = w
     halfHeight: round((a + b - 2 * radius) * SIN + ry),
     /** Where the rounded front corner starts and ends, as a share of the width: the light changes there. */
     corner: round((radius * COS) / (2 * right[0])),
+    /** Where the front corner is, as a share of the width. */
+    front: round(0.5 + ((a - b) * COS) / (2 * right[0])),
     top: `M${p[0]}L${p[1]}${arc(1, p[2])}L${p[3]}${arc(1, p[4])}L${p[5]}${arc(1, p[6])}L${p[7]}${arc(1, p[0])}Z`,
     side: `M${left}L${down(left)}${arc(0, down(p[5]))}L${down(p[4])}${arc(0, down(p[3]))}L${down(p[2])}${arc(0, down(right))}L${right}Z`,
     /** The front edge of the top face, where it catches the light. */
@@ -41,13 +43,19 @@ export function slab(width: number, radius: number, thickness: number, depth = w
   };
 }
 
-/** The three visible faces of a block that stands on the ground at x,y. */
-export function block(x: number, y: number, size: number, height: number) {
-  const [x2, y2] = [x + size, y + size];
+/** The half-axes of the ellipse that a circle becomes when it lies flat. */
+export const disc = (radius: number) => ({ rx: round(Math.SQRT2 * radius * COS), ry: round(Math.SQRT2 * radius * SIN) });
+
+/** The three visible faces of a box: its back corner is at x,y,z. */
+export function box([x, y, z]: [number, number, number], [width, depth, height]: [number, number, number]) {
+  const [x2, y2, z2] = [x + width, y + depth, z + height];
   const face = (...points: [number, number, number][]) => points.map((point) => project(...point).join(",")).join(" ");
   return {
-    top: face([x, y, height], [x2, y, height], [x2, y2, height], [x, y2, height]),
-    left: face([x, y2, height], [x2, y2, height], [x2, y2, 0], [x, y2, 0]),
-    right: face([x2, y2, height], [x2, y, height], [x2, y, 0], [x2, y2, 0]),
+    top: face([x, y, z2], [x2, y, z2], [x2, y2, z2], [x, y2, z2]),
+    left: face([x, y2, z2], [x2, y2, z2], [x2, y2, z], [x, y2, z]),
+    right: face([x2, y2, z2], [x2, y, z2], [x2, y, z], [x2, y2, z]),
   };
 }
+
+/** A block that stands on the ground at x,y. */
+export const block = (x: number, y: number, size: number, height: number) => box([x, y, 0], [size, size, height]);

@@ -39,22 +39,23 @@ sysp0.com/                 Home: «Start at P0. Build the system.»
 | # | بخش | محتوا (از `site.json → home`) |
 |---|---|---|
 | 1 | Hero | تیتر، معرفی کوتاه، دو دکمه، سطر «الان»؛ کنارش پشته‌ی لایه‌ها که هر لایه‌اش لینک داستان خودش است |
-| 2 | The map | «This site is a system.» و چهار کارت با محتوای واقعی: `/me` با عکس، `/sys/me` با «چی عوض شد»ِ هر لایه، `/lab` با آخرین آزمایش‌ها، `/log` با آخرین نوشته |
+| 2 | The map | «This site is a system.» و چهار کارت با محتوای واقعی: `/me` با عکس روی بلوک نارنجی، `/sys/me` با پنج لایه از روبه‌رو و یک جمله از هر کدام، `/lab` با آخرین آزمایش‌ها، `/log` با آخرین نوشته |
 | 3 | Footer | |
 
-### `/sys/me`
+### `/sys/me` (از ۳۱ دسامبر ۲۰۲۶)
 | # | بخش | محتوا (از `sys-me.json`) |
 |---|---|---|
-| 1 | Header | PathBar، تیتر «Engineering identity»، جمله‌ی «Not a résumé…» |
-| 2 | Timeline | سه LayerCard روی تایم‌لاین عمودی؛ گره p0 نارنجی، بقیه کاربنی. هر کارت: tag + نام · stack + learned at · **what changed** (بزرگ‌ترین متن، خط نارنجی کنارش). p2 بج «AI: currently exploring» دارد. تایم‌لاین با اسکرول روشن می‌شود |
-| 3 | Ghost | کارت خط‌چین `#p3`: «There is always another P0. Follow it in /lab.» |
+| 1 | PageHead | مسیر، تیتر و معرفی کوتاه |
+| 2 | JourneyMap | پشته کنار متن می‌ماند و با هر فصل یک لایه رویش می‌نشیند. روی هر لایه، شکل خودش است: شبکه، کد، حلقه، پایگاه داده و تراشه‌ای با لوگو. روی گوشی، پشتهٔ کامل بالای صفحه است و هر فصل پشتهٔ کوچک خودش را دارد |
+| 3 | Chapter | پنج فصل: اسم لایه و معنی ساده‌اش، شرکت با لوگویش و سال‌ها، **چی عوض شد** (بزرگ‌ترین متن، با یک تکهٔ نارنجی)، «چی ساختم» با خط ابزارها، «کجا به درد تیم خورد» و «چی یاد گرفتم». فصل داده، پلتفرم داده را هم دارد |
+| 4 | پایان | یک قاب خط‌چین برای لایهٔ بعدی، با لینک `/lab` |
 
-### `/me`  (هنوز طراحی نشده)
-پیشنهاد اولیه، تا محتوا و لحن مشخص شود: PathBar + تیتر انسانی، متن معرفی کوتاه و گرم، بخش «outside the terminal» (علاقه‌ها)، و لینک‌های تماس (ایمیل، GitHub، LinkedIn، Telegram، Instagram). همه‌ی محتوایش `TODO` است.
+### `/me` (از ۳۱ دسامبر ۲۰۲۶)
+PathBar، تیتر، معرفی کوتاه و راه‌های تماس، کنار عکسی که روی بلوک نارنجی ایستاده. بعد پنج قاب، هر کدام با نقاشی خود جمله: دو اتاق بی‌دیوار، چیزی روی میز که کار می‌کند، کتاب‌ها، پشتهٔ پارسال و امسال، و سه جوانه روی P0.
 
 ### `/lab` و `/lab/[slug]`
-- لیست: تیتر `/lab`، زیرتیتر «where things become possible»، ردیف‌ها با `title` (mono)، `summary` (در صفحهٔ فارسی `summaryFa`) و بج `status` (`prototype` · `alive` · `weird idea` · …). فیلتر بر اساس status.
-- جزئیات: PathBar `sysp0.com/lab/<slug>`، status، tags، تاریخ، بدنه‌ی MDX، لینک repo/demo اختیاری.
+- لیست: تیتر `/lab`، ردیف‌ها با `title` (mono)، `summary` (در صفحهٔ فارسی `summaryFa`) و بج `status` با کلمهٔ همان زبان (`site.json → lab.status`).
+- جزئیات: PathBar `sysp0.com/lab/<slug>`، status، tags، تاریخ، بدنه‌ی MDX، لینک repo/demo اختیاری. نسخهٔ فارسی `/fa/lab/<slug>` است و متنش از `content/fa/lab/<slug>.mdx` می‌آید.
 
 ### `/log` و `/log/[slug]`
 
@@ -64,7 +65,7 @@ sysp0.com/                 Home: «Start at P0. Build the system.»
 - جزئیات: بدنه‌ی MDX با code highlighting، زمان مطالعه، tags، یادداشت قبلی/بعدی.
 
 ### 404
-پشته با یک لایه‌ی جاافتاده، «No such file or directory.» و لینک چهار صفحه‌ی اصلی.
+پشته با یک لایه‌ی جاافتاده، «No such file or directory.» و لینک صفحه‌های اصلی. زیر `/fa` نسخهٔ فارسی می‌آید (`out/fa/404.html`).
 
 ---
 
@@ -73,7 +74,7 @@ sysp0.com/                 Home: «Start at P0. Build the system.»
 | مجموعه | فرمت | فیلدها |
 |---|---|---|
 | `site` | `content/site.json` | brand، nav، home، me، footer، notFound |
-| `sysMe` | `content/sys-me.json` | pathLabel، title، intro، `layers[]` {id, tag, name, stack[], learnedAt, whatChanged, learned[], badge}، ghost |
+| `sysMe` | `content/sys-me.json` | pathLabel، title، intro، companies، `layers[]` {id, tag, name, plain, period, company, team?, whatChanged، built[]، forTheTeam[]، forMe[]، stack[]، badge?، architecture?}، ghost |
 | `lab` | `content/lab/*.mdx` | frontmatter: title, summary, summaryFa, status, date, tags[], repo?, demo?, placeholder? + بدنه |
 | `log` | `blog/blog/*.md` و `blog/i18n/fa/docusaurus-plugin-content-blog/*.md` | frontmatter: slug, title, date, category (data/infrastructure/ai/career), tags[], description?, draft? + بدنه |
 | `brand` | `content/brand.json` | رنگ‌ها، فونت‌ها، radii، SVG لوگو |

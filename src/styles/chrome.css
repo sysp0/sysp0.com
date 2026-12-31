@@ -6,7 +6,7 @@
 .sysp0-logo { display: inline-flex; align-items: center; gap: 10px; /* rtl:ignore */ margin-left: -6px; }
 .sysp0-wordmark { width: auto; height: 26px; }
 
-.sysp0-header { position: sticky; top: -57px; z-index: 200; display: block; height: auto; padding: 0; border-bottom: 1px solid var(--color-line); background: rgb(246 245 242 / 94%); box-shadow: none; backdrop-filter: blur(14px); }
+.sysp0-header { position: sticky; top: -57px; z-index: 200; display: block; height: auto; padding: 0; border-bottom: 1px solid var(--color-line); background: var(--color-cream); box-shadow: none; }
 .sysp0-header-inner { /* rtl:ignore */ direction: ltr; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 24px; }
 .sysp0-brand { grid-row: 1; display: flex; align-items: center; justify-self: start; height: 57px; }
 .sysp0-nav { grid-column: 1 / -1; grid-row: 2; display: flex; justify-content: space-between; margin-inline: -4px; }

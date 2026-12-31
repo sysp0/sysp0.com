@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { MeScene } from "@/components/brand/MeScene";
+import { Portrait } from "@/components/brand/Portrait";
 import { getSite } from "@/lib/site";
 import { localePath, type Locale } from "@/lib/i18n";
 import { Header } from "@/components/layout/Header";
@@ -24,9 +25,7 @@ export function MePage({ locale }: { locale: Locale }) {
           path={localePath(locale, "/me")}
           title={me.title}
           aside={
-            <div className="portrait">
-              <Image src={me.photo.src} alt={me.photo.alt} width={me.photo.width} height={me.photo.height} preload sizes="(min-width: 1024px) 420px, 90vw" />
-            </div>
+            <Portrait photo={me.photo} preload sizes="(min-width: 1024px) 420px, 90vw" />
           }
         >
           <p className="lead">{me.body}</p>
@@ -42,15 +41,18 @@ export function MePage({ locale }: { locale: Locale }) {
           </ul>
         </PageHead>
 
-        <dl className="mt-16 lg:mt-28">
-          {me.sections.map((section) => (
-            <div key={section.label} data-reveal className="grid gap-x-12 gap-y-3 border-t border-line py-8 md:grid-cols-[220px_minmax(0,1fr)] lg:py-11">
-              <dt className="pt-1 font-bold text-orange-ink">{section.label}</dt>
-              <dd className="statement">{section.text}</dd>
-            </div>
+        <div className="me-story">
+          {me.sections.map((section, i) => (
+            <section key={section.label} data-reveal className="panel">
+              <div>
+                <h2>{section.label}</h2>
+                <p>{section.text}</p>
+              </div>
+              <MeScene index={i} locale={locale} />
+            </section>
           ))}
-        </dl>
-        <div className="border-t border-line pt-10">
+        </div>
+        <div className="mt-10 lg:mt-14">
           <CdLink href={localePath(locale, "/sys/me")}>{home.layersStrip.cta.label}</CdLink>
         </div>
       </main>

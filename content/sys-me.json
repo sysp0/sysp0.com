@@ -1,28 +1,39 @@
 {
   "pathLabel": "sysp0.com/sys/me",
   "title": "Every layer began with a question.",
-  "intro": "Everything I've built has put a new question in front of me. These five layers are those questions in order, with what I built, who it helped and what I learned.",
+  "intro": "Everything I've built has put a new question in front of me. So far my work has five layers. For each one: what I built, who it helped and what I learned.",
+  "companies": {
+    "zharf-pouyan": {
+      "name": "Zharf Pouyan Toos",
+      "about": "network equipment maker"
+    },
+    "utravs": {
+      "name": "utravs",
+      "about": "travel booking site"
+    }
+  },
   "layers": [
     {
       "id": "p0",
       "tag": "#p0",
       "name": "Network",
+      "plain": "Connecting the devices",
       "period": "2021",
-      "where": "Zharf Pouyan Toos",
+      "company": "zharf-pouyan",
       "role": "Network intern, QC",
-      "whatChanged": "I tested routers and switches by hand and learned how machines talk to each other. That's where the first question came from: why doesn't this test run itself?",
+      "whatChanged": "I tested routers and switches by hand and learned how computers talk to each other. That's where the first question came from: |why doesn't this test run itself?|",
       "built": [
-        "Researched static-routing scenarios so the QC team could test the company's own routers and switches.",
-        "Ran functional and quality tests on networking products before release.",
-        "Wrote documentation on Cisco and networking technologies for the team."
+        "Worked out test scenarios for the company's own routers and switches: did data go down the right path?",
+        "Tested network products before release: do they work, and are they good enough?",
+        "Wrote down for the team how networks and Cisco devices work."
       ],
       "forTheTeam": [
-        "Test scenarios the QC team could reuse on every new router and switch build.",
-        "Written knowledge instead of knowledge in one person's head."
+        "The team could use the same scenarios again on every new router and switch version.",
+        "What one person had in their head got written down for everyone."
       ],
       "forMe": [
-        "Packets, routes and failure modes: the layer every system I build later runs on.",
-        "Repeating the same test by hand made me want to automate it. That pulled me into code."
+        "How a network works and where it breaks. Everything I built later stands on this.",
+        "I repeated one test by hand so many times that I ended up writing code."
       ],
       "stack": [
         "Routing",
@@ -35,22 +46,23 @@
       "id": "p1",
       "tag": "#p1",
       "name": "Backend",
+      "plain": "What runs behind the scenes",
       "period": "2022 – 2023",
-      "where": "Zharf Pouyan Toos",
+      "company": "zharf-pouyan",
       "role": "Python developer",
-      "whatChanged": "I wrote the test so it could run itself. From then on I wasn't running tests any more. I was building the system that runs them.",
+      "whatChanged": "I wrote the test so it could run itself. From that day on I wasn't testing any more. |I was building a system that runs tests.|",
       "built": [
-        "Custom Python packages that automated the QC team's daily work.",
-        "The backend of a web platform for running automated tests, with Django and Django REST Framework.",
-        "Scheduled and async jobs with Celery and RabbitMQ."
+        "A few Python tools that did the quality team's daily chores for them.",
+        "The behind-the-scenes half of the web app where the team ran its tests.",
+        "A part that moved long and scheduled jobs along by itself, so nobody sat waiting."
       ],
       "forTheTeam": [
-        "Tests started from a web app instead of from someone's terminal.",
-        "Repetitive QC work turned into reusable packages."
+        "Tests started from a web page, not from one person's computer.",
+        "For repetitive work I built a tool once and the team used it many times."
       ],
       "forMe": [
-        "How to design APIs, data models and background jobs that other people depend on.",
-        "Clean code and documentation matter more once a team uses what you wrote."
+        "How to design something other people can rely on.",
+        "Once a team works with your code, writing it clean and explaining it stops being optional."
       ],
       "stack": [
         "Python",
@@ -67,25 +79,25 @@
       "id": "p2",
       "tag": "#p2",
       "name": "DevOps",
+      "plain": "Getting it live and keeping it up",
       "period": "2023 – 2025",
-      "where": "Zharf Pouyan Toos",
+      "company": "zharf-pouyan",
       "role": "Developer who ships his own systems",
-      "whatChanged": "Writing it was half the job. The other half was getting it up, keeping it up, and fixing it myself when it broke.",
+      "whatChanged": "|Writing the code was half the job.| The other half was getting it running, keeping it running, and fixing it myself when it broke.",
       "built": [
-        "CI/CD pipelines in GitLab and Jenkins for Dev, Staging and Prod.",
-        "Parallel Jenkins pipelines so network tests run concurrently instead of one after another.",
-        "Test artifacts stored in MinIO, collected by Celery jobs and written to a database.",
-        "A private Nexus registry for versioned container images.",
-        "Python and Bash automation for managing test devices."
+        "An automatic path for code changes, from the test environment to the live version.",
+        "Network tests that ran side by side instead of waiting in line.",
+        "A place where test results were collected and stored automatically.",
+        "A private archive for the finished versions of our apps, and a few small programs to manage the test devices."
       ],
       "forTheTeam": [
-        "Parallel pipelines cut a typical test run from about 30 minutes to about 10, even with a limited pool of physical devices.",
-        "The QC test platform (ZAts) went from manual runs to automated pipelines with results stored and tracked.",
-        "More stable, repeatable releases across Dev, Staging and Prod."
+        "A round of tests went from about 30 minutes to about 10, with the same few real devices.",
+        "Nobody had to run ZAts, our test platform, by hand any more: it started by itself and kept the results.",
+        "Releases became more stable and followed the same steps every time."
       ],
       "forMe": [
-        "Containers, pipelines and Linux servers stopped being someone else's job.",
-        "Shipping my own apps end to end. Once they were live, I wanted to know what the data inside them was saying."
+        "Running the servers became my job, not someone else's.",
+        "I got my own apps running from start to finish. Once they were live, the next question came up: what is the data inside them saying?"
       ],
       "stack": [
         "Linux",
@@ -101,27 +113,28 @@
       "id": "p3",
       "tag": "#p3",
       "name": "Data",
+      "plain": "Gathering, sorting, getting answers",
       "period": "2025 – 2026",
-      "where": "utravs, BI team",
+      "company": "utravs",
+      "team": "BI team",
       "role": "Data engineer",
-      "whatChanged": "I wanted to know what the data inside those systems was saying. It turned out the data needed a system of its own.",
+      "whatChanged": "I wanted to know what the data inside our systems was saying. It turned out |the data needed a system of its own.|",
       "built": [
-        "Designed and implemented the company's Modern Data Stack from scratch.",
-        "Moved the stack from ETL to ELT: land raw data first, then model and test it in the warehouse with dbt.",
-        "Change data capture from production databases with Debezium and Kafka Connect.",
-        "Real-time processing with Flink and a real-time warehouse on Apache Doris.",
-        "A historical lake on Apache Iceberg (Parquet) that Doris queries directly.",
-        "Internal data APIs with FastAPI."
+        "Designed and built the data platform from scratch: the place where the company's scattered information comes together.",
+        "Raw data arrives just as it is. Then, in the same place, it is sorted and checked.",
+        "Every change in the main databases finds its own way to the platform.",
+        "One place for the latest data, an archive for the history, and a single way to search both.",
+        "Apps used inside the company get their data from here too."
       ],
       "forTheTeam": [
-        "One governed platform for 10+ sources: SQL databases, MongoDB, Elastic, spreadsheets, PDFs and external APIs.",
-        "Data lineage end to end: for any number, you can trace where it came from and what touched it.",
-        "Governance built in: tested dbt models, row-level security and masking, SSO and managed secrets.",
-        "Clean, modeled data ready for the AI team, instead of every project scraping its own sources."
+        "More than 10 sources came together, from databases to Excel files and PDFs.",
+        "Any number can be traced: where it came from and what changed it on the way.",
+        "People see only the data they should, and sensitive data stays covered.",
+        "The AI team picks up clean data that is ready to use, instead of collecting it again for every project."
       ],
       "forMe": [
-        "Data pipelines, data reliability and analytics systems.",
-        "Thinking in streams, contracts and lineage, not just queries."
+        "How to build a system for data that people can trust.",
+        "Before I ask the data for an answer, I ask where it came from and what has happened to it since."
       ],
       "stack": [
         "Kafka",
@@ -134,13 +147,16 @@
         "ClickHouse",
         "pandas",
         "FastAPI",
-        "Dagster"
+        "Dagster",
+        "CDC",
+        "ELT"
       ],
       "architecture": {
         "title": "The data platform",
         "stages": [
           {
             "name": "Sources",
+            "description": "Data starts in many places, from the main databases to files and reports.",
             "items": [
               "SQL DBs",
               "MongoDB",
@@ -149,59 +165,61 @@
               "Excel / CSV",
               "Google Sheets / Nextcloud",
               "PDF reports"
-            ],
-            "description": "Data starts in many places, from production databases to files and reports."
+            ]
           },
           {
-            "name": "Ingestion & CDC",
+            "name": "Collecting",
+            "description": "We pick up every change where it happens and bring the raw data in.",
             "items": [
               "Debezium (Kafka Connect)",
               "SeaTunnel",
               "PDF extractor (Camelot / Tabula)"
-            ],
-            "description": "We capture source changes and bring raw data into the pipeline."
+            ]
           },
           {
-            "name": "Streaming backbone",
+            "name": "Flow",
+            "description": "Each change goes straight on to the next stage.",
             "items": [
               "Apache Kafka",
               "Schema Registry"
-            ],
-            "description": "Kafka carries the stream of changes to the next stages."
+            ]
           },
           {
             "name": "Processing",
+            "description": "We clean the data, put it in order and test that it is right.",
             "items": [
               "Apache Flink",
               "dbt-doris"
-            ],
-            "description": "We process the data, then build and test models with dbt."
+            ]
           },
           {
             "name": "Storage",
+            "description": "One place for answers right now, one for the history.",
             "items": [
               "Apache Doris (real-time warehouse)",
               "Apache Iceberg (historical lake)"
-            ],
-            "description": "Doris serves real-time analytics. Iceberg keeps the history."
+            ]
           },
           {
-            "name": "Consumption",
+            "name": "Use",
+            "description": "The team can build reports, explore the data, or take it into an app of its own.",
             "items": [
               "Superset / Power BI",
               "JupyterHub",
               "FastAPI services"
-            ],
-            "description": "The team can build reports, explore the data, or use it through an API."
+            ]
           }
         ],
-        "crossCutting": [
-          "Dagster orchestration",
-          "Lineage",
-          "RLS / masking",
-          "SSO",
-          "Secrets"
-        ],
+        "crossCutting": {
+          "description": "We decide what runs when, trace the data, limit who sees it and guard the passwords.",
+          "items": [
+            "Dagster orchestration",
+            "Lineage",
+            "RLS / masking",
+            "SSO",
+            "Secrets"
+          ]
+        },
         "intro": "From scattered sources to answers the team can trace."
       }
     },
@@ -209,22 +227,24 @@
       "id": "p4",
       "tag": "#p4",
       "name": "AI",
+      "plain": "Systems that read and understand",
       "period": "2026 – now",
-      "where": "utravs",
+      "company": "utravs",
       "role": "Learning",
-      "whatChanged": "The data is in place, so here's the new question: what can a system do once it understands what it reads? I'm still in the middle of answering that.",
+      "whatChanged": "The data is in place, so here's the new question: |what can a system do once it understands what it reads?| I'm still in the middle of answering that.",
       "built": [
-        "Support Intelligence Pipeline: tickets and Jira conversations from SQL Server, modeled with dbt, then enriched by LLMs in layers (category, priority, resolution, agent quality). Runs every 30 minutes on Airflow.",
-        "Hotel review analysis: a two-stage LLM pipeline (each review, then each hotel) that feeds pros and cons summaries into a hotel location and routing API built with FastAPI and PostgreSQL."
+        "A system that reads support conversations and says what each one is about, how urgent it is, how it was solved and how good the support was. It runs every 30 minutes.",
+        "A system that reads travelers' reviews of each hotel one by one and sums up the good and the bad. The summaries go into a service that gives a hotel's location and route."
       ],
       "forTheTeam": [
-        "Support conversations became structured data the team can analyze.",
-        "Hotel pages can show an AI summary instead of hundreds of raw reviews."
+        "Support conversations became data the team can analyze.",
+        "A hotel page can show one summary instead of hundreds of reviews."
       ],
       "forMe": [
-        "Treating an LLM as one step in a data pipeline: state, retries, rate limits, cost and tracing."
+        "AI is one more step in the work and needs care like any other: try again when it fails, know what it costs, and be able to trace what it did."
       ],
       "stack": [
+        "LLM",
         "LangChain",
         "Langfuse",
         "OpenRouter",
@@ -232,7 +252,9 @@
         "dbt",
         "Airflow",
         "FastAPI",
-        "PostgreSQL"
+        "PostgreSQL",
+        "SQL Server",
+        "Jira"
       ],
       "badge": "currently learning"
     }
@@ -240,6 +262,6 @@
   "ghost": {
     "tag": "#p5",
     "name": "?",
-    "text": "There is always another P0. Follow it in /lab."
+    "text": "The next layer isn't built yet. Follow it in /lab."
   }
 }
