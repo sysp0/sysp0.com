@@ -25,6 +25,7 @@ Next.js 16 App Router + TypeScript, static export (`output: 'export'`), Tailwind
 - Avoid (owner dislikes): boxed arrows and 3D shadows on buttons, small labels above headings, pulsing dots, dotted grids, big background circles, light-themed terminals, pure black next to light colors, the word `me` after a shell prompt.
 - Site copy is English and Persian (`/fa`, RTL, Vazirmatn). A lab entry is `content/lab/<slug>.mdx` with `summaryFa`, and its Persian text is `content/fa/lab/<slug>.mdx`; a new `status` needs its word in both `site.json` files. Only the language switch leads to the other language, and `test:locales` checks it. Check both, on a phone too.
 - The voice is Reza's own: a story with a real scene or number in every part, warm and professional, never cute and never an advert. Persian is conversational («یه»، «رو»، «می‌شه») with «ها» unbroken, «هٔ» for ezafe and Persian digits, except in versions and code. Read a new Persian text as a stranger would: «سیستمش رو بالا میاره» meant one thing to an engineer and another to everybody else.
+- On a Persian page the Persian words stand on the right and the English marks beside them, a path like `/sys/me` or a tag like `#p4`, on the left: on the cards, beside the stack, in the chapter heads and on the error page.
 - Do not use `:dir()` in CSS: the build rewrites it by language and mirrors English parts of Persian pages; use `[dir="rtl"]`.
 - Entries with `placeholder: true` are hidden in production builds.
 - Mobile-first responsive; desktop reference width 1440 with 80px gutters.
