@@ -10,7 +10,7 @@ and existing English inner-page URLs are unchanged. Language switches link to
 the matching page; canonical URLs and the sitemap use `/` for the English home.
 
 - `/me`: human identity
-- `/sys/me`: engineering identity (#p0 Backend · #p1 Infrastructure · #p2 Data & AI)
+- `/sys/me`: engineering identity, one chapter for each layer (#p0 Network · #p1 Backend · #p2 DevOps · #p3 Data · #p4 AI)
 - `/lab`: experiments
 - `/log`: notes & observations
 

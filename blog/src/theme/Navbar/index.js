@@ -9,7 +9,7 @@ export default function Navbar() {
   const {pathname} = useLocation();
   const site = sites[locale];
   const other = locale === 'fa' ? 'en' : 'fa';
-  const to = (path, language = locale) => path === '/' ? (language === 'fa' ? '/' : '/en') : `${language === 'fa' ? '/fa' : ''}${path}`;
+  const to = (path, language = locale) => language === 'fa' ? (path === '/' ? '/fa' : `/fa${path}`) : path;
   const slug = pathname.replace(/^\/fa/, '').replace(/^\/log\/?/, '').replace(/\/$/, '');
   const counterpart = articleSlugs[other].includes(slug) ? `/log/${slug}` : '/log';
   return (

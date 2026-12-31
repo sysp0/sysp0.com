@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_URL, localePath, pairedAlternates, type Locale, type PairedPath } from "./i18n";
+import type { LabEntry } from "./content";
 import { getSite, getSkill, getSkills } from "./site";
 
 const icons: Metadata["icons"] = { icon: "/favicon.svg" };
@@ -56,6 +57,12 @@ export function skillsMetadata(locale: Locale): Metadata {
     },
   };
 }
+
+export const labMetadata = (locale: Locale, entry: LabEntry): Metadata => ({
+  title: `/lab/${entry.slug} · SYSP0`,
+  description: locale === "fa" ? entry.summaryFa : entry.summary,
+  alternates: pairedAlternates(locale, `/lab/${entry.slug}`),
+});
 
 export function skillMetadata(locale: Locale, name: string): Metadata {
   const { skill } = getSkill(locale, name);

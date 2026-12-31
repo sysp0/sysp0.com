@@ -1,11 +1,12 @@
-import Image from "next/image";
 import { LayerStack } from "@/components/brand/LayerStack";
 import { NoteBoard } from "@/components/brand/NoteBoard";
+import { Portrait } from "@/components/brand/Portrait";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PathBar } from "@/components/layout/PathBar";
 import { CdLink } from "@/components/ui/CdLink";
 import { LabRow, LogRow, monthName } from "@/components/ui/Entries";
+import { marked } from "@/components/ui/Marked";
 import { Shell } from "@/components/ui/Shell";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { getLab, getLog } from "@/lib/content";
@@ -47,7 +48,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="home-hero">
             <div className="flex min-w-0 flex-col items-start">
               <h1 className="display display-hero">
-                <span className="block">{beforeP0}<bdi className="p0">P0</bdi>{afterP0}</span>
+                <span className="block">{beforeP0}<bdi lang="en" className="p0">P0</bdi>{afterP0}</span>
                 <span className="block">{line2}</span>
               </h1>
               <div className="lead mt-7 space-y-3 sm:mt-9">
@@ -73,17 +74,17 @@ export function HomePage({ locale }: { locale: Locale }) {
           <ul className="map-grid">
             <li data-reveal className="map-card map-me">
               {cardHead("/me")}
-              <Image src={site.me.photo.src} alt={site.me.photo.alt} width={site.me.photo.width} height={site.me.photo.height} sizes="(min-width: 1024px) 380px, 90vw" />
+              <Portrait photo={site.me.photo} sizes="(min-width: 1024px) 380px, 90vw" />
             </li>
             <li data-reveal className="map-card map-sys" style={{ "--delay": 1 } as React.CSSProperties}>
               {cardHead("/sys/me")}
-              <ol aria-label={layersStrip.eyebrow}>
+              <ol className="map-strata" aria-label={layersStrip.eyebrow}>
                 {layers.map((layer) => (
                   <li key={layer.id}>
                     <SiteLink href={`${to("/sys/me")}#${layer.id}`}>
-                      <bdi className="map-tag">{layer.tag}</bdi>
-                      <span className="map-layer"><strong>{layer.name}</strong><bdi>{layer.period}</bdi></span>
-                      <span className="map-change">{layer.whatChanged}</span>
+                      <strong><bdi>{layer.tag}</bdi> {layer.name}</strong>
+                      <span>{marked(layer.whatChanged)}</span>
+                      <bdi>{layer.period}</bdi>
                     </SiteLink>
                   </li>
                 ))}

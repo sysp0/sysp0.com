@@ -36,7 +36,7 @@
     {
       "path": "/me",
       "label": "/me",
-      "description": "Who I am once the terminal is closed, and why I keep opening it again.",
+      "description": "Who I am once the laptop is closed, and why I keep opening it again.",
       "title": "About me"
     },
     {
@@ -60,7 +60,7 @@
     {
       "path": "/skills",
       "label": "/skills",
-      "description": "I built a second brain for myself and couldn't keep it to myself.",
+      "description": "I built a second brain that remembers what I tell it, and couldn't keep it to myself.",
       "title": "Ganjnameh"
     }
   ],
@@ -84,7 +84,7 @@
       "eyebrow": "REZA / SOFTWARE, DATA & AI"
     },
     "now": {
-      "text": "Building data infrastructure for agentic AI systems.",
+      "text": "Building data systems that AI can rely on.",
       "updated": "2026-10"
     },
     "map": {
@@ -120,7 +120,7 @@
     "_status": "Written from the owner's own answers (2026-10-23), polished; owner to review. Birthplace/city and personal traits intentionally left out.",
     "pathLabel": "sysp0.com/me",
     "title": "Build something that wasn't there before.",
-    "body": "I'm Reza. My curiosity doesn't keep office hours: most of my free time goes to computers too, usually to something I don't know yet. What I want at the end of it is for somebody's work to get easier.",
+    "body": "I'm Reza, and I build data and AI systems for a living. My curiosity doesn't keep office hours: most of my free time goes to computers too, usually to something I don't know yet. What I want at the end of it is for somebody's work to get easier.",
     "links": {
       "email": "syspo8@gmail.com",
       "github": "https://github.com/sysp0",
@@ -136,23 +136,23 @@
     },
     "sections": [
       {
-        "label": "who I am",
-        "text": "Work and life aren't two separate rooms for me. I'm building something and learning something in both, so I never put a wall between them."
+        "label": "Work and life",
+        "text": "They aren't two separate rooms for me. I'm building something and learning something in both, so I never put a wall between them."
       },
       {
-        "label": "what matters",
-        "text": "That in the end there is something on the table that works, helps someone, and didn't exist yesterday."
+        "label": "What matters",
+        "text": "Having something on the table at the end that works, helps someone, and didn't exist yesterday."
       },
       {
-        "label": "time off",
+        "label": "Time off",
         "text": "Honestly, more of the same: learning. Usually something I can use in the next thing I build."
       },
       {
-        "label": "what I'm after",
+        "label": "What I'm after",
         "text": "Being a better person than I was last year, and making what I know useful to the people around me."
       },
       {
-        "label": "why SYSP0",
+        "label": "Why SYSP0",
         "text": "SYS is system and P0 is point zero. I started from zero with networking, then again with Python, and now with AI I'm back there. Zero isn't a bad place to be. Something new has grown from it every time."
       }
     ]
@@ -181,7 +181,12 @@
   },
   "lab": {
     "subtitle": "Breaking things is allowed here.",
-    "intro": "Each one started with “let me see if this works”. Some settle in and join the system, and some just stay weird."
+    "intro": "Each one started with “let me see if this works”. Some settle in and join the system, and some just stay weird.",
+    "code": "The code on GitHub",
+    "demo": "See it live",
+    "status": {
+      "alive": "alive"
+    }
   },
   "log": {
     "subtitle": "Engineering notes",
@@ -224,11 +229,10 @@
     "cfBeaconToken": ""
   },
   "ui": {
-    "whatChanged": "what changed",
-    "built": "what I built",
-    "forTheTeam": "for the team",
-    "forMe": "for me",
-    "acrossEveryStage": "across every stage",
+    "built": "What I built",
+    "forTheTeam": "What it did for the team",
+    "forMe": "What I learned",
+    "acrossEveryStage": "Across every stage",
     "updated": "updated",
     "english": "EN",
     "switchTo": "fa",
@@ -241,7 +245,7 @@
   },
   "meta": {
     "description": "I started out testing routers by hand and worked my way up, layer by layer, to data and AI. This is where I tell the story and show what I build.",
-    "me": "Who Reza is once the terminal is closed, what matters, and why this place is called SYSP0.",
+    "me": "Who Reza is once the laptop is closed, what matters, and why this place is called SYSP0.",
     "sysMe": "Five layers from networks to AI. Each began with a question the last one left open.",
     "lab": "Experiments that started with “let me see if this works”. Some join the system, some just stay weird.",
     "skills": "A second brain you talk to in Telegram or on your laptop. Whenever you ask, it tells you what is true today and why. Your notes stay on your own machine and the code is open."
