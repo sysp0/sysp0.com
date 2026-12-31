@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { localePath, type Locale, type PairedPath, type SkillPath } from "@/lib/i18n";
+import { localePath, type LabPath, type Locale, type PairedPath, type SkillPath } from "@/lib/i18n";
 import { getSite } from "@/lib/site";
 import { NavLink } from "./NavLink";
 
 type Props = {
   locale?: Locale;
   /** The page's English path, when it also exists in Persian. The language switch goes to its counterpart. */
-  path?: PairedPath | SkillPath | `/log/${string}`;
+  path?: PairedPath | SkillPath | LabPath | `/log/${string}`;
   active?: Exclude<PairedPath, "/">;
 };
 

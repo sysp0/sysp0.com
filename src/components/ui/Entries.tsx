@@ -2,20 +2,16 @@ import { BlockGlyph } from "@/components/brand/BlockGlyph";
 import { SiteLink as Link } from "@/components/ui/SiteLink";
 import type { LabEntry, LogEntry } from "@/lib/content";
 import { localePath, type Locale } from "@/lib/i18n";
-
-// Lab entries are English with a Persian summary; log entries use the selected language.
-export function EnTag() {
-  return <span className="rounded-md bg-line px-1.5 py-0.5 font-mono text-[11px] text-muted">EN</span>;
-}
+import { getSite } from "@/lib/site";
 
 export function Sample() {
-  return <span className="rounded-md bg-line px-2 py-0.5 font-mono text-[11px] text-muted uppercase">sample</span>;
+  return <span className="rounded-md bg-line px-2 py-0.5 font-mono text-xs text-muted uppercase">sample</span>;
 }
 
-export function StatusBadge({ status }: { status: string }) {
+export function StatusBadge({ status, locale }: { status: string; locale: Locale }) {
   return (
-    <span className="rounded-full bg-badge px-3 py-0.5 font-mono text-[13px] whitespace-nowrap text-orange-ink">
-      {status}
+    <span className={`rounded-full bg-badge px-3 py-0.5 text-[13px] whitespace-nowrap text-orange-ink ${locale === "en" ? "font-mono" : "font-medium"}`}>
+      {getSite(locale).lab.status[status]}
     </span>
   );
 }
@@ -23,9 +19,8 @@ export function StatusBadge({ status }: { status: string }) {
 function LabBadges({ entry, locale }: { entry: LabEntry; locale: Locale }) {
   return (
     <span className="flex items-center gap-2">
-      {locale === "fa" && <EnTag />}
       {entry.placeholder && <Sample />}
-      <StatusBadge status={entry.status} />
+      <StatusBadge status={entry.status} locale={locale} />
     </span>
   );
 }
@@ -34,7 +29,7 @@ function LabBadges({ entry, locale }: { entry: LabEntry; locale: Locale }) {
 export function LabRow({ entry, locale = "en" }: { entry: LabEntry; locale?: Locale }) {
   return (
     <li>
-      <Link href={`/lab/${entry.slug}`} className="entry-row group">
+      <Link href={localePath(locale, `/lab/${entry.slug}`)} className="entry-row group">
         <BlockGlyph name={entry.slug} className="entry-glyph" />
         <span className="min-w-0 flex-1">
           <span className="block font-mono font-bold wrap-anywhere text-carbon group-hover:text-orange-ink">{entry.title}</span>
@@ -50,7 +45,7 @@ export function LabRow({ entry, locale = "en" }: { entry: LabEntry; locale?: Loc
 export function LabCard({ entry, locale = "en" }: { entry: LabEntry; locale?: Locale }) {
   return (
     <li data-reveal>
-      <Link href={`/lab/${entry.slug}`} className="lab-card group">
+      <Link href={localePath(locale, `/lab/${entry.slug}`)} className="lab-card group">
         <span className="lab-card-art"><BlockGlyph name={entry.slug} /></span>
         <span className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
           <span className="flex items-start justify-between gap-3">

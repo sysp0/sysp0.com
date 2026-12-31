@@ -35,7 +35,7 @@ const LogSchema = z.object({
   placeholder: z.boolean().default(false),
 });
 
-export type LabEntry = z.infer<typeof LabSchema> & { slug: string; body: string };
+export type LabEntry = z.infer<typeof LabSchema> & { slug: string; body: string; bodyFa: string };
 export type LogEntry = z.infer<typeof LogSchema> & { slug: string; body: string };
 
 export function readingMinutes(body: string) {
@@ -58,6 +58,8 @@ function readCollection<T extends z.ZodTypeAny>(dir: string, schema: T) {
 export function getLab(): LabEntry[] {
   return readCollection("lab", LabSchema)
     .filter((e) => SHOW_PLACEHOLDERS || !e.placeholder)
+    // Everything but the text itself is written once, in the English file. Without its Persian text an experiment does not build.
+    .map((e) => ({ ...e, bodyFa: fs.readFileSync(path.join(CONTENT, "fa/lab", `${e.slug}.mdx`), "utf8") }))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 

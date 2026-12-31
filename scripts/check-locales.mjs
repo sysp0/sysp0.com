@@ -40,6 +40,21 @@ for (const [file, locale, canonical, other] of [
     assert.ok(existsSync(new URL(`../out/${href === "/" ? "index" : href.slice(1)}.html`, import.meta.url)), `${file}: missing ${href}`);
   }
 }
+// Only the language switch leads to the other language; everything else keeps a visitor in the one they chose.
+const out = new URL("../out/", import.meta.url);
+for (const file of readdirSync(out, { recursive: true }).filter((name) => name.endsWith(".html"))) {
+  const html = readFileSync(new URL(file, out), "utf8");
+  if (/http-equiv="refresh"/i.test(html)) continue;
+  const persian = file === "fa.html" || file.startsWith("fa/");
+  for (const [, attributes] of html.matchAll(/<a\b([^>]*)>/g)) {
+    const href = attributes.match(/href="(\/[^"]*)"/)?.[1];
+    if (!href || /hreflang/i.test(attributes) || /\.\w+$/.test(href)) continue;
+    assert.equal(/^\/fa(?:[/#?]|$)/.test(href), persian, `${file}: ${href} leads to the other language`);
+    assert.notEqual(href, "/en", `${file}: the English home is /`);
+  }
+}
+const missing = readFileSync(new URL("fa/404.html", out), "utf8");
+assert.ok(missing.includes('lang="fa"') && missing.includes(JSON.parse(readFileSync(new URL("../content/fa/site.json", import.meta.url), "utf8")).notFound.title), "a missing Persian address gets the Persian error page");
 for (const file of ["fa/me.html", "fa/lab.html"]) {
   const html = readFileSync(new URL(`../out/${file}`, import.meta.url), "utf8");
   assert.ok(!html.includes("cd /"), `${file}: Persian actions should not contain commands`);
@@ -57,7 +72,7 @@ for (const prefix of ["", "fa/"]) {
 const sitemap = readFileSync(new URL("../out/sitemap.xml", import.meta.url), "utf8");
 for (const [prefix, contentPath] of [["fa/", "fa/"], ["", ""]]) {
   const about = readFileSync(new URL(`../out/${prefix}me.html`, import.meta.url), "utf8");
-  assert.ok(about.indexOf('class="cd-link cd-link-primary"') > about.indexOf("</dl>"), `${prefix}me: engineering CTA should follow the personal story`);
+  assert.ok(about.indexOf('class="cd-link cd-link-primary"') > about.lastIndexOf("</section>"), `${prefix}me: engineering CTA should follow the personal story`);
   const engineering = readFileSync(new URL(`../out/${prefix}sys/me.html`, import.meta.url), "utf8");
   assert.match(engineering, new RegExp(`<a[^>]*href="/${prefix}lab"[^>]*><code[^>]*>/lab</code></a>`));
   const { layers } = JSON.parse(readFileSync(new URL(`../content/${contentPath}sys-me.json`, import.meta.url)));
