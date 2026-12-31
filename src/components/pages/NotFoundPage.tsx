@@ -20,7 +20,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
             <ul className="border-t border-line">
               {nav.map((item) => (
                 <li key={item.path} className="border-b border-line">
-                  <SiteLink href={localePath(locale, item.path)} className="contact-row"><span dir="ltr" className={locale === "fa" ? "text-end" : undefined}>{item.path}</span><span className="font-sans">{item.title}</span></SiteLink>
+                  <SiteLink href={localePath(locale, item.path)} className={`contact-row ${locale === "fa" ? "flex-row-reverse justify-between" : ""}`}><span dir="ltr">{item.path}</span><span className="font-sans">{item.title}</span></SiteLink>
                 </li>
               ))}
             </ul>

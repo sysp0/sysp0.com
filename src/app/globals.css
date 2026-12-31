@@ -132,6 +132,8 @@ pre .inline-code { background: none; padding: 0; color: inherit; font-size: inhe
 .stack-name { display: flex; align-items: baseline; column-gap: 8px; font-size: 14px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .stack-name bdi { color: var(--color-orange-ink); font-family: var(--font-mono); }
 .stack-period { display: none; }
+/* The smallest phones have room for the name only. */
+@media (max-width: 359px) { .stack-name bdi { display: none; } }
 
 .stack-shadow { fill: var(--color-carbon); opacity: 0.3; }
 .stack-rim { fill: none; stroke: white; stroke-opacity: 0.3; stroke-width: 1.2; }
@@ -171,6 +173,12 @@ pre .inline-code { background: none; padding: 0; color: inherit; font-size: inhe
 .map-head h3 { margin-top: 18px; color: var(--color-carbon); font-size: 1.125rem; font-weight: 700; }
 .map-head p { max-width: 52ch; color: var(--color-muted); font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
 html[lang="fa"] .map-head p { line-height: 1.95; }
+/* On Persian pages the title starts the card on the right and the path, which is English, stands on the left. */
+html[dir="rtl"] .map-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 16px; }
+html[dir="rtl"] .map-head h3 { grid-row: 1; margin-top: 0; font-size: 1.25rem; }
+html[dir="rtl"] .map-link { grid-area: 1 / 2; }
+html[dir="rtl"] .map-link code { font-size: 1.75rem; }
+html[dir="rtl"] .map-head p { grid-column: 1 / -1; }
 .map-link { display: inline-block; color: var(--color-carbon); }
 .map-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .map-link:focus-visible { outline: none; }
@@ -230,7 +238,14 @@ html[lang="fa"] .map-strata span { line-height: 1.8; }
   .map-skills { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; padding-block: 18px; }
   .map-skills .map-head p { max-width: 38ch; font-size: 1.25rem; }
   .map-skills svg { width: 330px; margin: 0 40px; }
-  .map-link code { font-size: 2.25rem; }
+  html[dir="rtl"] .map-skills { display: grid; grid-template: 1fr auto auto 1fr / minmax(0, 1fr) auto auto; }
+  html[dir="rtl"] .map-skills .map-head { display: contents; }
+  html[dir="rtl"] .map-skills h3 { grid-area: 2 / 1; }
+  html[dir="rtl"] .map-skills p { grid-area: 3 / 1; }
+  html[dir="rtl"] .map-skills svg { grid-area: 1 / 2 / -1; }
+  html[dir="rtl"] .map-skills .map-link { grid-area: 1 / 3; align-self: start; margin-top: 16px; }
+  .map-link code, html[dir="rtl"] .map-link code { font-size: 2.25rem; }
+  html[dir="rtl"] .map-head h3 { font-size: 1.5rem; }
   .entry-row { gap: 24px; }
   .entry-glyph { width: 92px; }
 }
